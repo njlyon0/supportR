@@ -9,7 +9,7 @@ ordination(mod = NULL, grps = NULL, ...)
 \arguments{
 \item{mod}{(pcoa | monoMDS/metaMDS) object returned by \code{ape::pcoa} or \code{vegan::metaMDS}}
 
-\item{grps}{(vector) vector of categorical groups for data. Must be same length as number of rows in original data object}
+\item{grps}{(vector or factor) vector of categorical groups for data. Must be same length as number of rows in original data object}
 
 \item{...}{additional arguments passed to \code{graphics::plot}, \code{graphics::points}, \code{scales::alpha}, \code{vegan::ordiellipse}, or \code{graphics::legend}. Open a GitHub Issue if function must support additional arguments}
 }
@@ -17,7 +17,7 @@ ordination(mod = NULL, grps = NULL, ...)
 (plot) base R ordination with an ellipse for each group
 }
 \description{
-Produces a Nonmetric Multidimensional Scaling (NMS) or Principal Coordinate Analysis (PCoA) for up to 10 groups. Draws an ellipse around the standard deviation of the points in each group. By default, assigns a unique color (colorblind-safe) and point shape for each group. If the user supplies colors/shapes then the function can support more than 10 groups. For NMS ordinations, includes the stress as the legend title (see \code{?vegan::metaMDS} for explanation of "stress"). For PCoA ordinations includes the percent variation explained parenthetically in the axis labels.
+Produces a Nonmetric Multidimensional Scaling (NMS) or Principal Coordinate Analysis (PCoA) for up to 10 groups. Draws an ellipse around the standard deviation of the points in each group. By default, assigns a unique color (colorblind-safe) and point shape for each group. If the user supplies colors/shapes then the function can support more than 10 groups. If the user supplies fewer colors/shapes than there are groups, the supplied values are re-used. For NMS ordinations, includes the stress as the legend title (see \code{?vegan::metaMDS} for explanation of "stress"). For PCoA ordinations includes the percent variation explained parenthetically in the axis labels.
 }
 \examples{
 \donttest{
