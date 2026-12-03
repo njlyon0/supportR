@@ -26,13 +26,21 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
   if(is.null(x) || is.character(x) != TRUE)
     stop("'x' must be specified as a character vector")
   
-  # Coerce `sort` to TRUE if not a logical
+  # Coerce `include_letters` to FALSE if not a logical
   if(is.logical(include_letters) != TRUE){
     warning("'include_letters' must be either TRUE or FALSE. Coercing to FALSE")
     include_letters <- FALSE }
   
-  # Make a new object so we can make all find/replace steps identical
-  q <- x
+  # Identify the elements that contain at least one non-ASCII character
+  ## `NA` elements are not included
+  non_ascii_spots <- which(stringr::str_detect(string = x, pattern = "[^[:ascii:]]") == TRUE)
+
+  # If there are none, return the vector as-is
+  if(length(non_ascii_spots) == 0){
+    return(x) }
+
+  # Make a new object of only those elements so we can make all find/replace steps identical
+  q <- x[non_ascii_spots]
   
   # Spaces ----
   q <- gsub(pattern = "\u00AD|\u2002|\u2003|\u2009|\u200C|\u200D|\u200E|\u200F", 
@@ -167,7 +175,7 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
   q <- gsub(pattern = "\u039A", replacement = "KAPPA", x = q)
   q <- gsub(pattern = "\u03BA", replacement = "kappa", x = q)
   q <- gsub(pattern = "\u039B", replacement = "LAMBDA", x = q)
-  q <- gsub(pattern = "\u03BB", replacement = "lamda", x = q)
+  q <- gsub(pattern = "\u03BB", replacement = "lambda", x = q)
   q <- gsub(pattern = "\u039C", replacement = "MU", x = q)
   q <- gsub(pattern = "\u03BC|\u00B5", replacement = "mu", x = q)
   q <- gsub(pattern = "\u039D", replacement = "NU", x = q)
@@ -237,5 +245,8 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
       paste0("'", stringi::stri_escape_unicode(remaining_chars), "'", collapse = ", "),
       "\n\nPlease open a GitHub Issue if you'd like this function to support a particular replacement for this character") }
   
+  # Put the fixed elements back among the ASCII-only elements
+  x[non_ascii_spots] <- q
+
   # Return that final vector
-  return(q) }
+  return(x) }
