@@ -16,7 +16,7 @@
 github_ls_single <- function(repo = NULL, folder = NULL){
   
   # Error checks for repo URL
-  if(is.null(repo) || stringr::str_detect(string = repo, pattern = "github.com"))
+  if(is.null(repo) || stringr::str_detect(string = repo, pattern = "github.com") != TRUE)
     stop("'repo' must be the URL for a GitHub repository (including 'github.com')")
   
   # Break URL into its component parts
@@ -79,7 +79,7 @@ github_ls_single <- function(repo = NULL, folder = NULL){
 #' 
 github_ls <- function(repo = NULL, folder = NULL, recursive = TRUE, quiet = FALSE){
   # Squelch visible bindings note
-  type <- name <- listed <- NULL
+  type <- name <- listed <- path <- NULL
   
   # Warning for non-logical quiet
   if(is.logical(quiet) != TRUE){
@@ -134,7 +134,9 @@ github_ls <- function(repo = NULL, folder = NULL, recursive = TRUE, quiet = FALS
             # Bind rows on the new information
             dplyr::bind_rows(y = sub_contents) %>%
             # Flip this folder's "listed" column entry to TRUE
-            dplyr::mutate(listed = ifelse(test = (name == contents[w, ]$name), yes = TRUE, no = listed))
+            ## Match on both name and path (folders in different places can have the same name)
+            dplyr::mutate(listed = ifelse(test = (name == contents[w, ]$name & path == contents[w, ]$path),
+              yes = TRUE, no = listed))
           
         } # Close sublisting conditional
       } # Close `for` loop

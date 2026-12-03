@@ -101,25 +101,24 @@ date_format_guess <- function(data = NULL, date_col = NULL,
   guess_v3 <- guess_v2 %>%
     # Use those frequencies to guess which is which!
     dplyr::mutate(guess_partial = dplyr::case_when(
-      # If one number is less than 12 & has more rows within a group, it's probably day
+      # If one number is less than 12 & has more rows within a group, it's probably month
       num_L <= 12 & L_freq > R_freq ~ "month/day",
       num_R <= 12 & R_freq > L_freq ~ "day/month",
-      # If frequency is equal, but one number is more than 12, that number is day
-      L_freq == R_freq & num_L > 12 ~ "day/month",
-      L_freq == R_freq & num_R > 12 ~ "month/day",
-      # If frequency is equal and both numbers are less than/equal to 12, its not guessable
-      L_freq == R_freq & num_L <= 12 & num_R <= 12 ~ "format uncertain")) %>%
+      # Otherwise, if one number is more than 12, that number is day
+      num_L > 12 ~ "day/month",
+      num_R > 12 ~ "month/day",
+      # If neither of the above, its not guessable
+      TRUE ~ "format uncertain")) %>%
     # Now figure out whether year was on the left or right
-    # Make a quick partial year column
-    dplyr::mutate(year_partial = stringr::str_sub(string = year, start = nchar(year) - 1, end = nchar(year))) %>%
     dplyr::mutate(format_guess = dplyr::case_when(
       # If we couldn't guess day vs. month, year won't help things
       guess_partial == "format uncertain" ~ "FORMAT UNCERTAIN",
-      # If year is the wrong length we can't process the date
-      nchar(year) != 5 ~ guess_partial,
-      # If year is right and has a leading slash, it was at the end of the raw date
+      # If year is missing or the wrong length we can't process the date
+      is.na(year) | nchar(year) != 5 ~ guess_partial,
+      # If year has a leading slash, it was at the end of the raw date
       stringr::str_sub(string = year, start = 1, end = 1) == "/" ~ paste0(guess_partial, "/year"),
-      "/" %in% gsub(pattern = paste0(0:9, collapse = "|"), replacement = "", x = year_partial) ~ paste0("year/", guess_partial) ) ) }
+      # If year has a trailing slash, it was at the start of the raw date
+      stringr::str_sub(string = year, start = 5, end = 5) == "/" ~ paste0("year/", guess_partial) ) ) }
 
   # 'groups == FALSE' ----
   if(groups == FALSE){
@@ -142,17 +141,15 @@ date_format_guess <- function(data = NULL, date_col = NULL,
         # Unfortunately this is the best we can do without the frequency info
         TRUE ~ "format uncertain")) %>%
       # Now figure out whether year was on the left or right
-      # Make a quick partial year column
-      dplyr::mutate(year_partial = stringr::str_sub(string = year, start = nchar(year) - 1, end = nchar(year))) %>%
       dplyr::mutate(format_guess = dplyr::case_when(
         # If we couldn't guess day vs. month, year won't help things
         guess_partial == "format uncertain" ~ "FORMAT UNCERTAIN",
-        # If year is the wrong length we can't process the date
-        nchar(year) != 5 ~ guess_partial,
-        # If year is right and has a leading slash, it was at the end of the raw date
+        # If year is missing or the wrong length we can't process the date
+        is.na(year) | nchar(year) != 5 ~ guess_partial,
+        # If year has a leading slash, it was at the end of the raw date
         stringr::str_sub(string = year, start = 1, end = 1) == "/" ~ paste0(guess_partial, "/year"),
-        "/" %in% gsub(pattern = paste0(0:9, collapse = "|"), replacement = "",
-          x = year_partial) ~ paste0("year/", guess_partial) ) ) }
+        # If year has a trailing slash, it was at the start of the raw date
+        stringr::str_sub(string = year, start = 5, end = 5) == "/" ~ paste0("year/", guess_partial) ) ) }
 
   # Do final post-processing
   guess_actual <- guess_v3 %>%

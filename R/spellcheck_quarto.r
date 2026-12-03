@@ -22,9 +22,9 @@ spellcheck_quarto <- function(path = getwd(), quiet = FALSE){
     warning("'quiet' must be a logical. Defaulting to FALSE")
     quiet <- FALSE }
 
-  # List files
+  # List files (paths are relative to 'path')
   all_quarto <- data.frame("files" = dir(path = path, recursive = TRUE,
-    pattern = "*.qmd"))
+    pattern = "\\.qmd$"))
 
   # Remove any files in a folder with a pre-pended underscore
   ## These folders are not rendered
@@ -42,8 +42,8 @@ spellcheck_quarto <- function(path = getwd(), quiet = FALSE){
     # Progress message if not supposed to be quiet
     if(quiet != TRUE){ message("Checking spelling in ", qmd) }
 
-    # Check spelling 
-    check_raw <- as.data.frame(spelling::spell_check_files(path = qmd))
+    # Check spelling (file path must include 'path' if it isn't the working directory)
+    check_raw <- as.data.frame(spelling::spell_check_files(path = file.path(path, qmd)))
 
     # Strip useful stuff
     found_word <- check_raw$word
@@ -63,8 +63,9 @@ spellcheck_quarto <- function(path = getwd(), quiet = FALSE){
 
     # And remove file name from the 'path' and 'lines' columns
     check_done <- dplyr::mutate(.data = check_tidy,
-      path = gsub(pattern = unique(file), replacement = "", x = path),
-      lines = gsub(pattern = paste0(unique(file), ":"), replacement = "", x = lines)) %>% 
+      ## `fixed = TRUE` so special characters in file names aren't treated as regular expressions
+      path = gsub(pattern = unique(file), replacement = "", x = path, fixed = TRUE),
+      lines = gsub(pattern = paste0(unique(file), ":"), replacement = "", x = lines, fixed = TRUE)) %>%
       # Add a "." for empty paths that result from the above
       dplyr::mutate(path = ifelse(test = nchar(path) == 0, yes = ".", no = path))
     
