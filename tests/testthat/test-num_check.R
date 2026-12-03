@@ -14,6 +14,12 @@ testthat::test_that("Errors work as desired", {
   testthat::expect_error(supportR::num_check(data = NULL, col = "count"))
   testthat::expect_error(supportR::num_check(data = fish, col = NULL))
   testthat::expect_error(supportR::num_check(data = as.matrix(fish), col = "count"))
+
+  # Factor columns should return an error (by name or by number)
+  fish_fct <- fish
+  fish_fct$count <- as.factor(fish_fct$count)
+  testthat::expect_error(supportR::num_check(data = fish_fct, col = c("num_col2", "count")))
+  testthat::expect_error(supportR::num_check(data = fish_fct, col = 2))
 })
 
 # # Warning testing
