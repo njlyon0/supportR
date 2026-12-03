@@ -2,6 +2,10 @@
 
 This is the development version. Changes from the preceding version will be identified here as they are made.
 
+## Bug Fixes
+
+- `replace_non_ascii()` does not give a false-positive warning when `NA` is in the input vector
+
 # supportR Version 1.6.1
 
 ## New Features
