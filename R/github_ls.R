@@ -30,8 +30,8 @@ github_ls_single <- function(repo = NULL, folder = NULL){
   
   # Add on the folder if one was provided
   query_actual <- ifelse(test = is.null(folder) == TRUE,
-                         yes = query_raw,
-                         no = paste0(query_raw, "/", folder))
+    yes = query_raw,
+    no = paste0(query_raw, "/", folder))
   
   # Make the query to the GitHub API
   repo_contents <- gh::gh(endpoint = query_actual)
@@ -50,8 +50,7 @@ github_ls_single <- function(repo = NULL, folder = NULL){
   }
   
   # Create a dataframe from this
-  repo_df <- data.frame("name" = repo_names,
-                        "type" = repo_types)
+  repo_df <- data.frame("name" = repo_names, "type" = repo_types)
   
   # Return that dataframe
   return(repo_df) }
@@ -90,17 +89,14 @@ github_ls <- function(repo = NULL, folder = NULL, recursive = TRUE, quiet = FALS
   # Message top-level listing (if `quiet` is not TRUE)
   if(quiet != TRUE){ 
     message(ifelse(test = is.null(folder) == TRUE,
-             yes = paste0("Listing top-level contents of ", repo),
-             no = paste0("Listing contents of '", folder, "' in ", repo))) }
+      yes = paste0("Listing top-level contents of ", repo),
+      no = paste0("Listing contents of '", folder, "' in ", repo))) }
   
   # Identify contents of top-level / specified folder
   contents <- github_ls_single(repo = repo, folder = folder) %>%
     # And add some housekeeping columns we'll need later
-    dplyr::mutate(listed = ifelse(type == "dir",
-                                  yes = FALSE, no = NA),
-                  path = ifelse(test = is.null(folder),
-                                yes = ".",
-                                no = folder))
+    dplyr::mutate(listed = ifelse(type == "dir", yes = FALSE, no = NA),
+      path = ifelse(test = is.null(folder), yes = ".", no = folder))
   
   # If recursive listing is desired...
   if(recursive == TRUE){
@@ -123,27 +119,22 @@ github_ls <- function(repo = NULL, folder = NULL, recursive = TRUE, quiet = FALS
           sub_path <- paste0(contents[w, ]$path, "/", contents[w, ]$name)
           
           # Drop the leading "./" (for top-level items) to be more human readable
-          path_actual <- ifelse(stringr::str_sub(string = sub_path, 
-                                                 start = 1, end = 2) == "./",
-                                yes = gsub(pattern = "\\./", replacement = "", 
-                                           x = sub_path),
-                                no = sub_path)
+          path_actual <- ifelse(stringr::str_sub(string = sub_path, start = 1, end = 2) == "./",
+            yes = gsub(pattern = "\\./", replacement = "", x = sub_path),
+            no = sub_path)
           
           # Identify contents of that folder
           sub_contents <- github_ls_single(repo = repo, folder = path_actual) %>%
             # And add some housekeeping columns we need later
-            dplyr::mutate(listed = ifelse(type == "dir",
-                                          yes = FALSE, no = NA),
-                          path = sub_path)
+            dplyr::mutate(listed = ifelse(type == "dir", yes = FALSE, no = NA), 
+              path = sub_path)
           
           # Attach it to the main contents object
           contents %<>%
             # Bind rows on the new information
             dplyr::bind_rows(y = sub_contents) %>%
             # Flip this folder's "listed" column entry to TRUE
-            dplyr::mutate(listed = ifelse(test = (name == contents[w, ]$name),
-                                          yes = TRUE,
-                                          no = listed))
+            dplyr::mutate(listed = ifelse(test = (name == contents[w, ]$name), yes = TRUE, no = listed))
           
         } # Close sublisting conditional
       } # Close `for` loop

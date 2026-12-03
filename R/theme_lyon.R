@@ -35,7 +35,7 @@ theme_lyon <- function(title_size = 16, text_size = 13){
     # Increase font size
     axis.title = ggplot2::element_text(size = title_size),
     axis.text = ggplot2::element_text(size = text_size,
-                                      color = "black") )
+      color = "black") )
   
   # Return that object
   return(theme_obj) }

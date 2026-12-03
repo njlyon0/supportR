@@ -63,9 +63,9 @@ resp <- varespec
 
 # Make some columns of known number of groups
 factor_4lvl <- c(rep.int("Trt1", (nrow(resp)/4)),
-                 rep.int("Trt2", (nrow(resp)/4)),
-                 rep.int("Trt3", (nrow(resp)/4)),
-                 rep.int("Trt4", (nrow(resp)/4)))
+ rep.int("Trt2", (nrow(resp)/4)),
+ rep.int("Trt3", (nrow(resp)/4)),
+ rep.int("Trt4", (nrow(resp)/4)))
 
 # And combine them into a single data object
 data <- cbind(factor_4lvl, resp)
@@ -75,7 +75,7 @@ mds <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2, tr
 
 # With the scaled object and original dataframe we can use this function
 nms_ord(mod = mds, groupcol = data$factor_4lvl,
-                title = '4-Level NMS', leg_pos = 'topright',
-                leg_cont = as.character(1:4))
+ title = '4-Level NMS', leg_pos = 'topright',
+ leg_cont = as.character(1:4))
 }
 }

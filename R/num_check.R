@@ -59,8 +59,7 @@ num_check <- function(data = NULL, col = NULL) {
     } else {
       # ... print the name of the column and all of the bad entries in it
       message("For '", col_opt, "', ", length(bad_vec),
-              " non-numbers identified: '",
-              paste0(bad_vec, collapse = "' | '"), "'")# And add the values to a list
+        " non-numbers identified: '", paste0(bad_vec, collapse = "' | '"), "'") # And add the values to a list
       bad_list[[col_opt]] <- bad_vec } }
   
   # Return the list

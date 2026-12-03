@@ -46,17 +46,13 @@ array_melt <- function(array = NULL){
     # Bind each list element together and retain their z names
     dplyr::bind_rows(.id = "z") %>%
     # Get the column names (y) into a column (note that they are stored as rownames because of our last operation)
-    dplyr::mutate("y_raw" = rownames(.), .after = z) %>%
+    dplyr::mutate(y_raw = rownames(.), .after = z) %>%
     # Clean up the "y" column
-    dplyr::mutate(
-      "y" = stringr::str_sub(string = y_raw, start = 1,
-                             end = (nchar(y_raw) - 4))) %>%
+    dplyr::mutate(y = stringr::str_sub(string = y_raw, start = 1, end = (nchar(y_raw) - 4))) %>%
     # Drop the old version of the "y" column
     dplyr::select(-y_raw) %>%
     # Pivot longer
-    tidyr::pivot_longer(cols = c(-z,-y),
-                        names_to = "x",
-                        values_to = "value") %>%
+    tidyr::pivot_longer(cols = c(-z,-y), names_to = "x", values_to = "value") %>%
     # Make it a dataframe
     as.data.frame()
 

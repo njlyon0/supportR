@@ -32,9 +32,9 @@
 #'
 #' # Make some columns of known number of groups
 #' factor_4lvl <- c(rep.int("Trt1", (nrow(resp)/4)),
-#'                  rep.int("Trt2", (nrow(resp)/4)),
-#'                  rep.int("Trt3", (nrow(resp)/4)),
-#'                  rep.int("Trt4", (nrow(resp)/4)))
+#'  rep.int("Trt2", (nrow(resp)/4)),
+#'  rep.int("Trt3", (nrow(resp)/4)),
+#'   rep.int("Trt4", (nrow(resp)/4)))
 #'
 #' # And combine them into a single data object
 #' data <- cbind(factor_4lvl, resp)
@@ -49,14 +49,14 @@
 #' pcoa_ord(mod = pnts, groupcol = data$factor_4lvl)
 #' }
 pcoa_ord <- function(mod = NULL, groupcol = NULL, title = NA,
-                     colors = c('#41b6c4', '#c51b7d', '#7fbc41', '#d73027',
-                                '#4575b4', '#e08214', '#8073ac', '#f1b6da',
-                                '#b8e186', '#8c96c6'),
-                     shapes = rep(x = 21:25, times = 2),
-                     lines = rep(x = 1, times = 10),
-                     pt_size = 1.5, pt_alpha = 1,
-                     lab_text_size = 1.25, axis_text_size = 1,
-                     leg_pos = 'bottomleft', leg_cont = unique(groupcol)) {
+  colors = c('#41b6c4', '#c51b7d', '#7fbc41', '#d73027',
+    '#4575b4', '#e08214', '#8073ac', '#f1b6da',
+    '#b8e186', '#8c96c6'),
+  shapes = rep(x = 21:25, times = 2),
+  lines = rep(x = 1, times = 10),
+  pt_size = 1.5, pt_alpha = 1,
+  lab_text_size = 1.25, axis_text_size = 1,
+  leg_pos = 'bottomleft', leg_cont = unique(groupcol)) {
 
   # Error out if model or groupcolumn are not specified
   if(base::is.null(mod) | base::is.null(groupcol))
@@ -91,9 +91,7 @@ pcoa_ord <- function(mod = NULL, groupcol = NULL, title = NA,
     axis_text_size <- 1 }
   
   # Warning message when attempting to plot too many groups
-  if (base::length(base::unique(groupcol)) > base::min(base::length(colors),
-                                                       base::length(shapes),
-                                                       base::length(lines))) {
+  if (base::length(base::unique(groupcol)) > base::min(base::length(colors), base::length(shapes), base::length(lines))) {
     warning("Insufficient aesthetic values provided. 10 colors/shapes/lines are built into the function but you have supplied ", length(unique(groupcol)), " groups. Please modify 'colors', 'lines', or 'shapes' as needed to provide one value per category in your group column.")
   } else {
 
@@ -119,33 +117,29 @@ pcoa_ord <- function(mod = NULL, groupcol = NULL, title = NA,
 
     # Create blank plot
     graphics::plot(x = mod$vectors,
-         # display = 'sites', choice = c(1, 2), type = 'none',
-         main = title,
-         xlab = base::paste0("PC1 (",
-                             base::round(mod$values$Relative_eig[1] * 100,
-                                         digits = 2), "%)"),
-         ylab = base::paste0("PC2 (",
-                             base::round(mod$values$Relative_eig[2] * 100,
-                                         digits = 2), "%)"),
-         col = 'white', pch = 1, cex.lab = lab_text_size, cex.axis = axis_text_size)
+      # display = 'sites', choice = c(1, 2), type = 'none',
+      main = title,
+      xlab = base::paste0("PC1 (", base::round(mod$values$Relative_eig[1] * 100, digits = 2), "%)"),
+      ylab = base::paste0("PC2 (", base::round(mod$values$Relative_eig[2] * 100, digits = 2), "%)"),
+      col = 'white', pch = 1, cex.lab = lab_text_size, cex.axis = axis_text_size)
 
     # For each group, add points of a unique color and (up to 5 groups) unique shape (only 5 hollow shapes are available so they're recycled 2x each)
     for(level in levels(group_col_fct)){
       graphics::points(x = mod$vectors[group_col_fct == level, 1],
-                       y = mod$vectors[group_col_fct == level, 2],
-             pch = shapes_actual[level], 
-             bg = scales::alpha(colour = colors_actual[level], alpha = pt_alpha),
-             cex = pt_size) }
+          y = mod$vectors[group_col_fct == level, 2],
+        pch = shapes_actual[level], 
+        bg = scales::alpha(colour = colors_actual[level], alpha = pt_alpha),
+        cex = pt_size) }
 
     # With all of the points plotted, add ellipses of matched colors
     # This also allows for variation in line type if desired
     vegan::ordiellipse(ord = mod$vectors, groups = groupcol,
-                       col = colors_actual, display = 'sites',
-                       kind = 'sd', lwd = 2,
-                       lty = lines_actual, label = F)
+      col = colors_actual, display = 'sites',
+      kind = 'sd', lwd = 2,
+      lty = lines_actual, label = FALSE)
 
     # Finally, add a legend
     graphics::legend(x = leg_pos, legend = leg_cont, bty = "n", title = NULL,
-           pt.cex = pt_size, pch = shapes_actual, cex = 1.15, pt.bg = colors_actual)
+      pt.cex = pt_size, pch = shapes_actual, cex = 1.15, pt.bg = colors_actual)
   }
 }

@@ -26,9 +26,9 @@ utils::data("varespec", package = 'vegan')
 
 # Make some columns of known number of groups
 treatment <- c(rep.int("Trt1", (nrow(varespec)/4)),
-               rep.int("Trt2", (nrow(varespec)/4)),
-               rep.int("Trt3", (nrow(varespec)/4)),
-               rep.int("Trt4", (nrow(varespec)/4)))
+ rep.int("Trt2", (nrow(varespec)/4)),
+ rep.int("Trt3", (nrow(varespec)/4)),
+ rep.int("Trt4", (nrow(varespec)/4)))
 
 # And combine them into a single data object
 data <- cbind(treatment, varespec)
@@ -42,12 +42,12 @@ nms_mod <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2
 
 # Create PCoA ordination (with optional agruments)
 supportR::ordination(mod = pcoa_mod, grps = data$treatment, 
-                     bg = c("red", "blue", "purple", "orange"),
-                     lty = 2, col = "black")
+ bg = c("red", "blue", "purple", "orange"),
+ lty = 2, col = "black")
 
 # Create NMS ordination
 supportR::ordination(mod = nms_mod, grps = data$treatment, alpha = 0.3, 
-                     x = "topright", legend = LETTERS[1:4])
+ x = "topright", legend = LETTERS[1:4])
 }
 
 }

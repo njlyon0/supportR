@@ -75,8 +75,7 @@ diff_check <- function(old = NULL, new = NULL, sort = TRUE, return = FALSE){
   if(return == TRUE){
 
     # Make list
-    diff_list <- list("lost" = lost,
-                      "gained" = gained)
+    diff_list <- list("lost" = lost, "gained" = gained)
 
     # Return it
     return(diff_list) }

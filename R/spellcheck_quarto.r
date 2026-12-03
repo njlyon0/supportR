@@ -30,8 +30,8 @@ spellcheck_quarto <- function(path = getwd(), quiet = FALSE){
   ## These folders are not rendered
   rendered_quarto <- dplyr::filter(.data = all_quarto, 
     stringr::str_sub(string = files, start = 1, end = 1) != "_" &
-      stringr::str_detect(string = files, pattern = "/_") != T & 
-      stringr::str_detect(string = files, pattern = "\\\\_") != T)
+      stringr::str_detect(string = files, pattern = "/_") != TRUE & 
+      stringr::str_detect(string = files, pattern = "\\\\_") != TRUE)
 
   # List for spellcheck outputs
   spell_results <- list()

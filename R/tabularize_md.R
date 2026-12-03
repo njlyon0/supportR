@@ -62,7 +62,7 @@ tabularize_md <- function(file = NULL){
   md_v3 <- md_v2 %>% 
     # Count number of hashtags in each row
     dplyr::mutate(level = stringr::str_count(string = text, pattern = "#"),
-                  .before = dplyr::everything()) %>% 
+      .before = dplyr::everything()) %>% 
     # Remove hashtags from text
     dplyr::mutate(text = gsub(pattern = "#", replacement = "", x = text)) %>% 
     # Remove leading/trailing white space
@@ -71,11 +71,11 @@ tabularize_md <- function(file = NULL){
     dplyr::mutate(level = ifelse(test = (level == 0), yes = 999, no = level)) %>% 
     # Separate headings versus non-heading content
     dplyr::mutate(type = ifelse(test = (level < 999), yes = "heading", no = "content"),
-                  .before = text) %>% 
+      .before = text) %>% 
     # Combine level and type
     dplyr::mutate(info = ifelse(test = (type == "heading"),
-                                yes = paste0(type, "_", level), no = type),
-                  .before = dplyr::everything()) %>% 
+        yes = paste0(type, "_", level), no = type),
+      .before = dplyr::everything()) %>% 
     # Remove superseded columns
     dplyr::select(-type, -level)
   

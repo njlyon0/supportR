@@ -36,7 +36,7 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
   
   # Spaces ----
   q <- gsub(pattern = "\u00AD|\u2002|\u2003|\u2009|\u200C|\u200D|\u200E|\u200F", 
-            replacement = " ", x = q)
+    replacement = " ", x = q)
   
   # Punctuation ----
   q <- gsub(pattern = "\u00B4|\u2032|\u2018|\u2019", replacement = "'", x = q)
@@ -49,7 +49,7 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
   q <- gsub(pattern = "\u00A1", replacement = "!", x = q)
   q <- gsub(pattern = "\u00BF", replacement = "?", x = q)
   q <- gsub(pattern = "\u00AC|\u00AF|\u2013|\u2014|\u203E|\u2212", 
-            replacement = "-", x = q)
+    replacement = "-", x = q)
   
   ## Math ----
   q <- gsub(pattern = "\u00B1", replacement = "+/-", x = q)
@@ -74,9 +74,9 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
   # Letters ----
   if(include_letters == TRUE){
     q <- gsub(pattern = "\u00C0|\u00C1|\u00C2|\u00C3|\u00C4|\u00C5",
-              replacement = "A", x = q)
+      replacement = "A", x = q)
     q <- gsub(pattern = "\u00E0|\u00E1|\u00E2|\u00E3|\u00E4|\u00E5",
-              replacement = "a", x = q)
+      replacement = "a", x = q)
     q <- gsub(pattern = "\u00C6", replacement = "AE", x = q)
     q <- gsub(pattern = "\u00E6", replacement = "ae", x = q)
     q <- gsub(pattern = "\u0152", replacement = "OE", x = q)
@@ -204,20 +204,20 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
 
     # Vector of all uxxx escapes for non-ASCII letter characters
     non_ascii_letters <- c("\u00C0", "\u00C1", "\u00C2", "\u00C3", "\u00C4",
-                           "\u00C5", "\u00E0", "\u00E1", "\u00E2", "\u00E3",
-                           "\u00E4", "\u00E5", "\u00C6", "\u00E6", "\u0152",
-                           "\u0153", "\u00C7", "\u00E7", "\u00C8", "\u00C9",
-                           "\u00CA", "\u00CB", "\u00E8", "\u00E9", "\u00EA",
-                           "\u00EB", "\u00CC", "\u00CD", "\u00CE", "\u00CF",
-                           "\u00EC", "\u00ED", "\u00EE", "\u00EF", "\u00D0",
-                           "\u00F0", "\u2202", "\u03D1", "\u00D1", "\u00F1",
-                           "\u2229", "\u00D2", "\u00D3", "\u00D4", "\u00D5",
-                           "\u00D6", "\u00F2", "\u00F3", "\u00F4", "\u00F5",
-                           "\u00F6", "\u00D8", "\u00F8", "\u00D9", "\u00DA",
-                           "\u00DB", "\u00DC", "\u00F9", "\u00FA", "\u00FB",
-                           "\u00FC", "\u222A", "\u00DD", "\u0178", "\u00FD",
-                           "\u00FF", "\u00DE", "\u00FE", "\u00DF", "\u0160",
-                           "\u0161", "\u2020", "\uFB01")
+      "\u00C5", "\u00E0", "\u00E1", "\u00E2", "\u00E3",
+      "\u00E4", "\u00E5", "\u00C6", "\u00E6", "\u0152",
+      "\u0153", "\u00C7", "\u00E7", "\u00C8", "\u00C9",
+      "\u00CA", "\u00CB", "\u00E8", "\u00E9", "\u00EA",
+      "\u00EB", "\u00CC", "\u00CD", "\u00CE", "\u00CF",
+      "\u00EC", "\u00ED", "\u00EE", "\u00EF", "\u00D0",
+      "\u00F0", "\u2202", "\u03D1", "\u00D1", "\u00F1",
+      "\u2229", "\u00D2", "\u00D3", "\u00D4", "\u00D5",
+      "\u00D6", "\u00F2", "\u00F3", "\u00F4", "\u00F5",
+      "\u00F6", "\u00D8", "\u00F8", "\u00D9", "\u00DA",
+      "\u00DB", "\u00DC", "\u00F9", "\u00FA", "\u00FB",
+      "\u00FC", "\u222A", "\u00DD", "\u0178", "\u00FD",
+      "\u00FF", "\u00DE", "\u00FE", "\u00DF", "\u0160",
+      "\u0161", "\u2020", "\uFB01")
 
     # Identify non-ASCII u-codes too
     non_ascii_ucodes <- stringi::stri_escape_unicode(str = non_ascii_letters)
@@ -227,8 +227,7 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
     
     # Identify any positions that contain non-ASCII letters
     for(i in seq_along(along.with = remaining)){
-      if( any(stringr::str_detect(string = remaining[i], 
-                                 pattern = c(non_ascii_letters, non_ascii_ucodes))) ){
+      if( any(stringr::str_detect(string = remaining[i], pattern = c(non_ascii_letters, non_ascii_ucodes))) ){
         remaining_letters <- c(remaining_letters, i) }
     }
     
@@ -238,10 +237,10 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
   # Give a warning if any are found
   if(length(remaining) != 0){
     warning("Failed to replace the following non-ASCII characters: ", 
-            paste0("'", remaining, "'", collapse = ", "),
-            "\nHexadecimal codes for these characters are as follows: ",
-            paste0("'", stringi::stri_escape_unicode(remaining), "'", collapse = ", "),
-            "\n\nPlease open a GitHub Issue if you'd like this function to support a particular replacement for this character") }
+      paste0("'", remaining, "'", collapse = ", "),
+      "\nHexadecimal codes for these characters are as follows: ",
+      paste0("'", stringi::stri_escape_unicode(remaining), "'", collapse = ", "),
+      "\n\nPlease open a GitHub Issue if you'd like this function to support a particular replacement for this character") }
   
   # Return that final vector
   return(q) }

@@ -35,22 +35,16 @@ In a column containing multiple date formats (e.g., MM/DD/YYYY, "YYYY/MM/DD, etc
 \examples{
 # Create dataframe of example ambiguous dates & grouping variable
 my_df <- data.frame('data_enterer' = c('person A', 'person B',
-                                       'person B', 'person B',
-                                       'person C', 'person D',
-                                       'person E', 'person F',
-                                       'person G'),
-                    'bad_dates' = c('2022.13.08', '2021/2/02',
-                                    '2021/2/03', '2021/2/04',
-                                    '1899/1/15', '10-31-1901',
-                                    '26/11/1901', '08.11.2004',
-                                    '6/10/02'))
+   'person B', 'person B', 'person C', 'person D', 'person E', 'person F', 'person G'),
+ 'bad_dates' = c('2022.13.08', '2021/2/02', '2021/2/03', '2021/2/04',
+   '1899/1/15', '10-31-1901', '26/11/1901', '08.11.2004', '6/10/02'))
 
 # Now we can invoke the function!
 supportR::date_format_guess(data = my_df, date_col = "bad_dates",
-                            group_col = "data_enterer", return = "dataframe")
+ group_col = "data_enterer", return = "dataframe")
 
 # If preferred, do it without groups and return a vector
 supportR::date_format_guess(data = my_df, date_col = "bad_dates",
-                            groups = FALSE, return = "vector")
+ groups = FALSE, return = "vector")
 
 }

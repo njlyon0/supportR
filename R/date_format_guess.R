@@ -17,27 +17,20 @@
 #' @examples
 #' # Create dataframe of example ambiguous dates & grouping variable
 #' my_df <- data.frame('data_enterer' = c('person A', 'person B',
-#'                                        'person B', 'person B',
-#'                                        'person C', 'person D',
-#'                                        'person E', 'person F',
-#'                                        'person G'),
-#'                     'bad_dates' = c('2022.13.08', '2021/2/02',
-#'                                     '2021/2/03', '2021/2/04',
-#'                                     '1899/1/15', '10-31-1901',
-#'                                     '26/11/1901', '08.11.2004',
-#'                                     '6/10/02'))
+#'    'person B', 'person B', 'person C', 'person D', 'person E', 'person F', 'person G'),
+#'  'bad_dates' = c('2022.13.08', '2021/2/02', '2021/2/03', '2021/2/04',
+#'    '1899/1/15', '10-31-1901', '26/11/1901', '08.11.2004', '6/10/02'))
 #'
 #' # Now we can invoke the function!
 #' supportR::date_format_guess(data = my_df, date_col = "bad_dates",
-#'                             group_col = "data_enterer", return = "dataframe")
+#'  group_col = "data_enterer", return = "dataframe")
 #'
 #' # If preferred, do it without groups and return a vector
 #' supportR::date_format_guess(data = my_df, date_col = "bad_dates",
-#'                             groups = FALSE, return = "vector")
+#'  groups = FALSE, return = "vector")
 #'
 date_format_guess <- function(data = NULL, date_col = NULL,
-                              groups = TRUE, group_col = NULL,
-                              return = "dataframe", quiet = FALSE){
+    groups = TRUE, group_col = NULL, return = "dataframe", quiet = FALSE){
   # Squelch 'visible bindings' note
   new_dates <- simp_dates <- simp_dates2 <- NULL
   num_L <- num_R <- year <- format_guess <- NULL
@@ -77,16 +70,13 @@ date_format_guess <- function(data = NULL, date_col = NULL,
   guess_v1 <- data %>%
     dplyr::mutate(
       # Standardize special characters between date components
-      new_dates = gsub(pattern = "\\_|\\-|\\.", replacement = "/",
-                       x = data[[date_col]]),
+      new_dates = gsub(pattern = "\\_|\\-|\\.", replacement = "/", x = data[[date_col]]),
       # Extract year regardless of whether it is first or last
       year = stringr::str_extract(string = new_dates, pattern = "[:digit:]{4}/|/[:digit:]{4}"),
       # Remove year from rest of date
-      simp_dates = stringr::str_replace(string = new_dates,
-                                        pattern = "[:digit:]{4}", replacement = ""),
+      simp_dates = stringr::str_replace(string = new_dates, pattern = "[:digit:]{4}", replacement = ""),
       # Remove the leading/trailing symbol separating numbers
-      simp_dates2 = stringr::str_extract(string = simp_dates,
-                                         pattern = "[:digit:]{1,2}/[:digit:]{1,2}")) %>%
+      simp_dates2 = stringr::str_extract(string = simp_dates, pattern = "[:digit:]{1,2}/[:digit:]{1,2}")) %>%
     # Split the two numbers (MM/DD or DD/MM) apart
     tidyr::separate(col = simp_dates2, sep = "/", into = c("num_L", "num_R")) %>%
     # Make both numbers truly numeric
@@ -121,19 +111,15 @@ date_format_guess <- function(data = NULL, date_col = NULL,
       L_freq == R_freq & num_L <= 12 & num_R <= 12 ~ "format uncertain")) %>%
     # Now figure out whether year was on the left or right
     # Make a quick partial year column
-    dplyr::mutate(year_partial = stringr::str_sub(string = year,
-                                                  start = nchar(year) - 1,
-                                                  end = nchar(year))) %>%
+    dplyr::mutate(year_partial = stringr::str_sub(string = year, start = nchar(year) - 1, end = nchar(year))) %>%
     dplyr::mutate(format_guess = dplyr::case_when(
       # If we couldn't guess day vs. month, year won't help things
       guess_partial == "format uncertain" ~ "FORMAT UNCERTAIN",
       # If year is the wrong length we can't process the date
       nchar(year) != 5 ~ guess_partial,
       # If year is right and has a leading slash, it was at the end of the raw date
-      stringr::str_sub(string = year,
-                       start = 1, end = 1) == "/" ~ paste0(guess_partial, "/year"),
-      "/" %in% gsub(pattern = "0|1|2|3|4|5|6|7|8|9", replacement = "",
-                    x = year_partial) ~ paste0("year/", guess_partial) ) ) }
+      stringr::str_sub(string = year, start = 1, end = 1) == "/" ~ paste0(guess_partial, "/year"),
+      "/" %in% gsub(pattern = paste0(0:9, collapse = "|"), replacement = "", x = year_partial) ~ paste0("year/", guess_partial) ) ) }
 
   # 'groups == FALSE' ----
   if(groups == FALSE){
@@ -157,19 +143,16 @@ date_format_guess <- function(data = NULL, date_col = NULL,
         TRUE ~ "format uncertain")) %>%
       # Now figure out whether year was on the left or right
       # Make a quick partial year column
-      dplyr::mutate(year_partial = stringr::str_sub(string = year,
-                                                    start = nchar(year) - 1,
-                                                    end = nchar(year))) %>%
+      dplyr::mutate(year_partial = stringr::str_sub(string = year, start = nchar(year) - 1, end = nchar(year))) %>%
       dplyr::mutate(format_guess = dplyr::case_when(
         # If we couldn't guess day vs. month, year won't help things
         guess_partial == "format uncertain" ~ "FORMAT UNCERTAIN",
         # If year is the wrong length we can't process the date
         nchar(year) != 5 ~ guess_partial,
         # If year is right and has a leading slash, it was at the end of the raw date
-        stringr::str_sub(string = year,
-                         start = 1, end = 1) == "/" ~ paste0(guess_partial, "/year"),
-        "/" %in% gsub(pattern = "0|1|2|3|4|5|6|7|8|9", replacement = "",
-                      x = year_partial) ~ paste0("year/", guess_partial) ) ) }
+        stringr::str_sub(string = year, start = 1, end = 1) == "/" ~ paste0(guess_partial, "/year"),
+        "/" %in% gsub(pattern = paste0(0:9, collapse = "|"), replacement = "",
+          x = year_partial) ~ paste0("year/", guess_partial) ) ) }
 
   # Do final post-processing
   guess_actual <- guess_v3 %>%

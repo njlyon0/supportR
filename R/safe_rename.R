@@ -36,7 +36,7 @@ safe_rename <- function(data = NULL, bad_names = NULL, good_names = NULL){
   renamed_data <- data
   
   # Loop across provided bad names
-  for(k in 1:length(bad_names)){
+  for(k in seq_along(bad_names)){
     
     # Identify single bad name and corresponding good name
     single_bad <- bad_names[k]

@@ -32,9 +32,9 @@
 #'
 #' # Make some columns of known number of groups
 #' factor_4lvl <- c(rep.int("Trt1", (nrow(resp)/4)),
-#'                  rep.int("Trt2", (nrow(resp)/4)),
-#'                  rep.int("Trt3", (nrow(resp)/4)),
-#'                  rep.int("Trt4", (nrow(resp)/4)))
+#'  rep.int("Trt2", (nrow(resp)/4)),
+#'  rep.int("Trt3", (nrow(resp)/4)),
+#'  rep.int("Trt4", (nrow(resp)/4)))
 #'
 #' # And combine them into a single data object
 #' data <- cbind(factor_4lvl, resp)
@@ -44,17 +44,17 @@
 #'
 #' # With the scaled object and original dataframe we can use this function
 #' nms_ord(mod = mds, groupcol = data$factor_4lvl,
-#'                 title = '4-Level NMS', leg_pos = 'topright',
-#'                 leg_cont = as.character(1:4))
+#'  title = '4-Level NMS', leg_pos = 'topright',
+#'  leg_cont = as.character(1:4))
 #' }
 nms_ord <- function(mod = NULL, groupcol = NULL, title = NA,
-                    colors = c('#41b6c4', '#c51b7d', '#7fbc41', '#d73027', '#4575b4',
-                               '#e08214', '#8073ac', '#f1b6da', '#b8e186', '#8c96c6'),
-                    shapes = rep(x = 21:25, times = 2),
-                    lines = rep(x = 1, times = 10),
-                    pt_size = 1.5, pt_alpha = 1,
-                    lab_text_size = 1.25, axis_text_size = 1,
-                    leg_pos = 'bottomleft', leg_cont = unique(groupcol)) {
+  colors = c('#41b6c4', '#c51b7d', '#7fbc41', '#d73027', '#4575b4',
+    '#e08214', '#8073ac', '#f1b6da', '#b8e186', '#8c96c6'),
+  shapes = rep(x = 21:25, times = 2),
+  lines = rep(x = 1, times = 10),
+  pt_size = 1.5, pt_alpha = 1,
+  lab_text_size = 1.25, axis_text_size = 1,
+  leg_pos = 'bottomleft', leg_cont = unique(groupcol)) {
 
   # Error out if model or groupcolumn are not specified
   if(base::is.null(mod) | base::is.null(groupcol))
@@ -89,9 +89,9 @@ nms_ord <- function(mod = NULL, groupcol = NULL, title = NA,
     axis_text_size <- 1 }
   
   # Warning message when attempting to plot too many groups
-  if (base::length(base::unique(groupcol)) > base::min(base::length(colors),
-                                                       base::length(shapes),
-                                                       base::length(lines))) {
+  if(base::length(base::unique(groupcol)) > base::min(base::length(colors),
+      base::length(shapes),
+      base::length(lines))) {
     warning("Insufficient aesthetic values provided. 10 colors/shapes/lines are built into the function but you have supplied ", base::length(base::unique(groupcol)), " groups. Please modify 'colors', 'lines', or 'shapes' as needed to provide one value per category in your group column.")
   } else {
 
@@ -116,27 +116,27 @@ nms_ord <- function(mod = NULL, groupcol = NULL, title = NA,
 
     # Create blank plot
     graphics::plot(x = mod, display = 'sites', choice = c(1, 2), type = 'none',
-         xlab = "NMS Axis 1", ylab = "NMS Axis 2", main = title,
-         col = 'white', pch = 1, cex.lab = lab_text_size, cex.axis = axis_text_size)
+      xlab = "NMS Axis 1", ylab = "NMS Axis 2", main = title,
+      col = 'white', pch = 1, cex.lab = lab_text_size, cex.axis = axis_text_size)
 
     # For each group, add points of a unique color and (up to 5 groups) unique shape (only 5 hollow shapes are available so they're recycled 2x each)
     for(level in levels(group_col_fct)){
       graphics::points(x = mod$points[group_col_fct == level, 1],
-                       y = mod$points[group_col_fct == level, 2],
-             pch = shapes_actual[level], 
-             bg = scales::alpha(colour = colors_actual[level], alpha = pt_alpha),
-             cex = pt_size) }
+        y = mod$points[group_col_fct == level, 2],
+          pch = shapes_actual[level], 
+          bg = scales::alpha(colour = colors_actual[level], alpha = pt_alpha),
+          cex = pt_size) }
 
     # With all of the points plotted, add ellipses of matched colors
     # This also allows for variation in line type if desired
     vegan::ordiellipse(ord = mod, groups = groupcol, col = colors_actual,
-                       display = 'sites', kind = 'sd', lwd = 2,
-                       lty = lines_actual, label = F)
+      display = 'sites', kind = 'sd', lwd = 2,
+      lty = lines_actual, label = FALSE)
 
     # Finally, add a legend
     graphics::legend(x = leg_pos, legend = leg_cont, bty = "n",
-           # The "title" of the legend will now be the stress of the NMS
-           title = paste0("Stress = ", round(mod$stress, digits = 3)),
-           pt.cex = pt_size, pch = shapes_actual, cex = 1.15, pt.bg = colors_actual)
+      # The "title" of the legend will now be the stress of the NMS
+      title = paste0("Stress = ", round(mod$stress, digits = 3)),
+      pt.cex = pt_size, pch = shapes_actual, cex = 1.15, pt.bg = colors_actual)
   }
 }

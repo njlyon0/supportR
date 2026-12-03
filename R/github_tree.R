@@ -36,9 +36,9 @@ github_tree <- function(repo = NULL, exclude = NULL, quiet = FALSE){
     
     # Add some empty diagnostic columns and assign to a new object
     conts_v2 <- dplyr::mutate(repo_conts,
-                              exclude_logi = FALSE,
-                              exclude_parent = NA,
-                              exclude_num = 0)
+      exclude_logi = FALSE,
+      exclude_parent = NA,
+      exclude_num = 0)
     
     # Identify all rows where excluded files are part of the path
     for(j in seq_along(exclude)){
@@ -48,24 +48,24 @@ github_tree <- function(repo = NULL, exclude = NULL, quiet = FALSE){
         # Identify whether the item is in the file path of an excluded folder
         dplyr::mutate(
           exclude_logi = ifelse(
-            test = stringr::str_detect(string = path, pattern = exclude[j]) == T,
+            test = stringr::str_detect(string = path, pattern = exclude[j]) == TRUE,
             yes = TRUE, no = exclude_logi)) %>%
         # Now count the number of files in that excluded folder
         dplyr::mutate(
           exclude_num = ifelse(
-            test = stringr::str_detect(string = path, pattern = exclude[j]) == T,
-            yes = sum(stringr::str_detect(string = path, pattern = exclude[j]) == T), 
+            test = stringr::str_detect(string = path, pattern = exclude[j]) == TRUE,
+            yes = sum(stringr::str_detect(string = path, pattern = exclude[j]) == TRUE), 
             no = exclude_num),
           # And which excluded folder they belong to
           exclude_parent = ifelse(
-            test = stringr::str_detect(string = path, pattern = exclude[j]) == T,
+            test = stringr::str_detect(string = path, pattern = exclude[j]) == TRUE,
             yes = exclude[j], 
             no = exclude_parent))
       
     }
     
     # Identify all contents we unambiguously want to retain
-    conts_keep <- dplyr::filter(conts_v2, exclude_logi == F)
+    conts_keep <- dplyr::filter(conts_v2, exclude_logi == FALSE)
     
     # Now wrangle to get a revized version of the excluded contents
     conts_drop_dirs <- conts_v2 %>%
@@ -73,7 +73,7 @@ github_tree <- function(repo = NULL, exclude = NULL, quiet = FALSE){
       dplyr::filter(exclude_logi == TRUE & type == "dir") %>% 
       # Identify the shallowest directory of the excluded folders
       dplyr::group_by(exclude_parent) %>%
-      dplyr::mutate(shallowest = min(depth, na.rm = T)) %>%
+      dplyr::mutate(shallowest = min(depth, na.rm = TRUE)) %>%
       dplyr::ungroup() %>%
       # And filter to only the shallowest folder in each excluded parent
       dplyr::filter(depth == shallowest)
@@ -98,8 +98,8 @@ github_tree <- function(repo = NULL, exclude = NULL, quiet = FALSE){
   
   # Make into a dataframe where each path is a row and each column is a folder
   path_df <- tidyr::separate_wider_delim(data = conts_v3, cols = path,
-                                         delim = '/', too_few = "align_start", 
-                                         names = paste0("V", 1:max_depth)) %>%
+      delim = '/', too_few = "align_start", 
+      names = paste0("V", 1:max_depth)) %>%
     # Also retreieve the full path string
     dplyr::mutate(pathString = conts_v3$path) %>%
     # Oder by path

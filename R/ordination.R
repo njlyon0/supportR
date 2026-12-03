@@ -17,9 +17,9 @@
 #' 
 #' # Make some columns of known number of groups
 #' treatment <- c(rep.int("Trt1", (nrow(varespec)/4)),
-#'                rep.int("Trt2", (nrow(varespec)/4)),
-#'                rep.int("Trt3", (nrow(varespec)/4)),
-#'                rep.int("Trt4", (nrow(varespec)/4)))
+#'  rep.int("Trt2", (nrow(varespec)/4)),
+#'  rep.int("Trt3", (nrow(varespec)/4)),
+#'  rep.int("Trt4", (nrow(varespec)/4)))
 #' 
 #' # And combine them into a single data object
 #' data <- cbind(treatment, varespec)
@@ -33,12 +33,12 @@
 #' 
 #' # Create PCoA ordination (with optional agruments)
 #' supportR::ordination(mod = pcoa_mod, grps = data$treatment, 
-#'                      bg = c("red", "blue", "purple", "orange"),
-#'                      lty = 2, col = "black")
+#'  bg = c("red", "blue", "purple", "orange"),
+#'  lty = 2, col = "black")
 #' 
 #' # Create NMS ordination
 #' supportR::ordination(mod = nms_mod, grps = data$treatment, alpha = 0.3, 
-#'                      x = "topright", legend = LETTERS[1:4])
+#'  x = "topright", legend = LETTERS[1:4])
 #' }
 #' 
 ordination <- function(mod = NULL, grps = NULL, ...){
@@ -84,8 +84,8 @@ ordination <- function(mod = NULL, grps = NULL, ...){
   # Error out for mismatch in ordination data and group vector
   if(nrow(mod_points) != length(grps))
     stop("Incorrect number of groups provided relative to model.",
-         "\n  ", length(grps), " groups specified but model has ", 
-         nrow(mod_points), " rows")
+      "\n  ", length(grps), " groups specified but model has ", 
+      nrow(mod_points), " rows")
   
   # Identify arguments in `...` argument
   bonus_args <- as.list(substitute(expr = list(...)))
@@ -120,16 +120,15 @@ ordination <- function(mod = NULL, grps = NULL, ...){
     
     # Define default colors
     default_line_cols <- c('#41b6c4', '#c51b7d', '#7fbc41', '#d73027', '#4575b4',
-                           '#e08214', '#8073ac', '#f1b6da', '#b8e186', '#8c96c6')
+      '#e08214', '#8073ac', '#f1b6da', '#b8e186', '#8c96c6')
     
     # Crop to desired length
     needed_line_cols <- default_line_cols[1:length(grp_names)]
     
     # Make it a named vector
-    colors_line_actual <- supportR::name_vec(content = needed_line_cols, 
-                                             name = grp_names)
+    colors_line_actual <- supportR::name_vec(content = needed_line_cols, name = grp_names)
   } else if ("col" %in% names(bonus_args) != TRUE & 
-             "bg" %in% names(bonus_args) == TRUE) {
+      "bg" %in% names(bonus_args) == TRUE) {
     
     # Identify colors (from bg)
     user_line_cols <- eval(bonus_args$bg)
@@ -138,8 +137,7 @@ ordination <- function(mod = NULL, grps = NULL, ...){
     needed_line_cols <- user_line_cols[1:length(grp_names)]
     
     # Make it a named vector
-    colors_line_actual <- supportR::name_vec(content = needed_line_cols, 
-                                             name = grp_names)    
+    colors_line_actual <- supportR::name_vec(content = needed_line_cols, name = grp_names)    
   } else {
     
     # Identify colors
@@ -149,8 +147,7 @@ ordination <- function(mod = NULL, grps = NULL, ...){
     needed_line_cols <- user_line_cols[1:length(grp_names)]
     
     # Make it a named vector
-    colors_line_actual <- supportR::name_vec(content = needed_line_cols, 
-                                             name = grp_names)
+    colors_line_actual <- supportR::name_vec(content = needed_line_cols, name = grp_names)
     
     # Remove the user-supplied value from the argument list
     bonus_args <- bonus_args[names(bonus_args) != "col"]
@@ -159,14 +156,13 @@ ordination <- function(mod = NULL, grps = NULL, ...){
     
     # Define default colors
     default_pt_cols <- c('#41b6c4', '#c51b7d', '#7fbc41', '#d73027', '#4575b4',
-                         '#e08214', '#8073ac', '#f1b6da', '#b8e186', '#8c96c6')
+      '#e08214', '#8073ac', '#f1b6da', '#b8e186', '#8c96c6')
     
     # Crop to desired length
     needed_pt_cols <- default_pt_cols[1:length(grp_names)]
     
     # Make it a named vector
-    colors_pt_actual <- supportR::name_vec(content = needed_pt_cols, 
-                                           name = grp_names)
+    colors_pt_actual <- supportR::name_vec(content = needed_pt_cols, name = grp_names)
   } else {
     
     # Identify colors
@@ -176,8 +172,7 @@ ordination <- function(mod = NULL, grps = NULL, ...){
     needed_pt_cols <- user_pt_cols[1:length(grp_names)]
     
     # Make it a named vector
-    colors_pt_actual <- supportR::name_vec(content = needed_pt_cols, 
-                                           name = grp_names)
+    colors_pt_actual <- supportR::name_vec(content = needed_pt_cols, name = grp_names)
     
     # Remove the user-supplied value from the argument list
     bonus_args <- bonus_args[names(bonus_args) != "bg"]
@@ -192,8 +187,7 @@ ordination <- function(mod = NULL, grps = NULL, ...){
     needed_shps <- default_shps[1:length(grp_names)]
     
     # Make it a named vector
-    shapes_actual <- supportR::name_vec(content = needed_shps, 
-                                        name = grp_names)
+    shapes_actual <- supportR::name_vec(content = needed_shps, name = grp_names)
   } else {
     
     # Identify shapes
@@ -207,8 +201,7 @@ ordination <- function(mod = NULL, grps = NULL, ...){
     }
     
     # Make it a named vector
-    shapes_actual <- supportR::name_vec(content = needed_shps, 
-                                        name = grp_names)
+    shapes_actual <- supportR::name_vec(content = needed_shps, name = grp_names)
     
     # Remove the user-supplied value from the argument list
     bonus_args <- bonus_args[names(bonus_args) != "pch"]
@@ -223,57 +216,54 @@ ordination <- function(mod = NULL, grps = NULL, ...){
   
   # Identify any named bonus arguments that aren't identified above
   missing_args <- setdiff(x = names(bonus_args), 
-                          y = c("", "cex.lab", "cex.axis", "cex",
-                                "alpha", "lty", "x", "legend"))
+    y = c("", "cex.lab", "cex.axis", "cex", "alpha", "lty", "x", "legend"))
   
   # Warning if any are found
   if(length(missing_args) != 0){
     warning("Unknown additional arguments detected: '",
-            paste(missing_args, collapse = "', '"), "'",
-            "\nThose arguments are ignored.",
-            "\nPlease open a GitHub issue to expand function behavior.") }
+      paste(missing_args, collapse = "', '"), "'",
+      "\nThose arguments are ignored.",
+      "\nPlease open a GitHub issue to expand function behavior.") }
   
   # Create blank plot
   do.call(what = graphics::plot, 
-          args = append(x = graphics.plot_args,
-                        values = list("x" = mod_points, "type" = "n", "col" = "white",
-                                      "pch" = 1, "xlab" = xlab_actual, "ylab" = ylab_actual)))
+    args = append(x = graphics.plot_args,
+      values = list("x" = mod_points, "type" = "n", "col" = "white", "pch" = 1, "xlab" = xlab_actual, "ylab" = ylab_actual)))
   
   # For each group in the ordination
   for(focal_grp in grp_names){
     
     # Apply desired transparency to chosen color
     focal_color <- do.call(what = scales::alpha,
-                           args = append(x = scales.alpha_args,
-                                         values = list("colour" = colors_pt_actual[focal_grp])))
+      args = append(x = scales.alpha_args, values = list("colour" = colors_pt_actual[focal_grp])))
     
     # Actually add points
     do.call(what = graphics::points,
-            args = append(x = graphics.points_args,
-                          values = list("x" = mod_points[grp_names == focal_grp, 1],
-                                        "y" = mod_points[grp_names == focal_grp, 2],
-                                        "pch" = shapes_actual[focal_grp], 
-                                        "bg" = focal_color)))
+      args = append(x = graphics.points_args,
+        values = list("x" = mod_points[grp_names == focal_grp, 1],
+          "y" = mod_points[grp_names == focal_grp, 2],
+          "pch" = shapes_actual[focal_grp], 
+          "bg" = focal_color)))
 
   } # Close points loop
   
   # With all of the points plotted, add ellipses of matched colors
   do.call(what = vegan::ordiellipse,
-          args = append(x = vegan.ordiellipse_args,
-                        values = list("ord" = mod_actual, 
-                                      "groups" = grps, 
-                                      "col" = colors_line_actual,
-                                      "display" = "sites", 
-                                      "kind" = "sd", 
-                                      "lwd" = 2, "label" = FALSE)))
+    args = append(x = vegan.ordiellipse_args,
+      values = list("ord" = mod_actual, 
+        "groups" = grps, 
+        "col" = colors_line_actual,
+        "display" = "sites", 
+        "kind" = "sd", 
+        "lwd" = 2, "label" = FALSE)))
   
   # Finally, add a legend
   do.call(what = graphics::legend,
-          args = append(x = graphics.legend_args,
-                        values = list("bty" = "n", 
-                                      "title" = leg_title,
-                                      "pt.cex" = 1.25, "cex" = 1.15,
-                                      "pch" = shapes_actual, 
-                                      "pt.bg" = colors_pt_actual)))
+    args = append(x = graphics.legend_args,
+      values = list("bty" = "n", 
+        "title" = leg_title,
+        "pt.cex" = 1.25, "cex" = 1.15,
+        "pch" = shapes_actual, 
+        "pt.bg" = colors_pt_actual)))
 
   }

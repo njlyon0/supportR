@@ -42,13 +42,11 @@ count_diff <- function(vec1, vec2, what = NULL){
   full_n <- dplyr::full_join(x = n1, y = n2, by = "value") %>% 
     # Fill NA counts with zeros
     dplyr::mutate(dplyr::across(.cols = dplyr::starts_with("count."),
-                                .fns = ~ ifelse(test = is.na(.),
-                                                yes = 0, no = .))) %>% 
+      .fns = ~ ifelse(test = is.na(.), yes = 0, no = .))) %>% 
     # Calculate difference
     dplyr::mutate(diff = count.x - count.y) %>% 
     # Rename columns
-    dplyr::rename(vec1_count = count.x,
-                  vec2_count = count.y)
+    dplyr::rename(vec1_count = count.x, vec2_count = count.y)
   
   # Subset to only desired items
   sub_n <- dplyr::filter(.data = full_n, value %in% what)

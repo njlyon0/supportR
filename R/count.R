@@ -22,8 +22,7 @@ count <- function(vec = NULL){
   unique_vec <- unique(vec)
   
   # Make a dataframe to store counts
-  count_df <- data.frame("value" = unique_vec,
-                         "count" = NA)
+  count_df <- data.frame("value" = unique_vec, "count" = NA)
   
   # Count number of occurrences of each unique element
   for(bit in unique_vec){
