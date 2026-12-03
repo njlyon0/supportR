@@ -1,5 +1,9 @@
 # supportR Version 1.6.2
 
+## Performance Improvements
+
+- `replace_non_ascii()` is much faster for vectors where most elements have few/no non-ASCII characters
+
 ## Bug Fixes
 
 - `replace_non_ascii()` does not give a false-positive warning when `NA` is in the input vector
