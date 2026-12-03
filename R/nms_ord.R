@@ -65,7 +65,7 @@ nms_ord <- function(mod = NULL, groupcol = NULL, title = NA,
     stop("Model must be returned by 'vegan::metaMDS'")
 
   # Error out for inappropriate shapes / lines
-  if(!is.numeric(shapes) | base::max(shapes) > 25 | base::min(shapes < 0))
+  if(!is.numeric(shapes) | base::max(shapes) > 25 | base::min(shapes) < 0)
     stop("'shapes' must be numeric value as defined in '?pch'")
   
   # Warn and coerce to default for inappropriate point size
@@ -133,10 +133,14 @@ nms_ord <- function(mod = NULL, groupcol = NULL, title = NA,
       display = 'sites', kind = 'sd', lwd = 2,
       lty = lines_actual, label = FALSE)
 
+    # Put legend shapes/colors in the same order as the legend entries (i.e., order of appearance)
+    legend_order <- base::as.character(base::unique(groupcol))
+
     # Finally, add a legend
     graphics::legend(x = leg_pos, legend = leg_cont, bty = "n",
       # The "title" of the legend will now be the stress of the NMS
       title = paste0("Stress = ", round(mod$stress, digits = 3)),
-      pt.cex = pt_size, pch = shapes_actual, cex = 1.15, pt.bg = colors_actual)
+      pt.cex = pt_size, pch = shapes_actual[legend_order], cex = 1.15,
+      pt.bg = colors_actual[legend_order])
   }
 }
