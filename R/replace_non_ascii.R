@@ -3,7 +3,7 @@
 #' @description Finds all non-ASCII (American Standard Code for Information Interchange) characters in a character vector and replaces them with ASCII characters that are as visually similar as possible. For example, various special dash types (e.g., em dash, en dash, etc.) are replaced with a hyphen. The function will return a warning if it finds any non-ASCII characters for which it does not have a hard-coded replacement. Please open a [GitHub Issue](https://github.com/njlyon0/supportR/issues) if you encounter this warning and have a suggestion for what the replacement character should be for that particular character.
 #' 
 #' @param x (character) vector in which to replace non-ASCII characters
-#' @param include_letters (logical) whether to include letters with accents (e.g., u with an umlaut, etc.). Defaults to `FALSE`
+#' @param include_letters (logical) whether to include letters with accents (e.g., u with an umlaut, etc.). Defaults to `FALSE`. If `FALSE`, non-ASCII letters are left unchanged and do not trigger the warning
 #' 
 #' @return (character) vector where all non-ASCII characters have been replaced by ASCII equivalents
 #' 
@@ -219,27 +219,22 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
       "\u00FF", "\u00DE", "\u00FE", "\u00DF", "\u0160",
       "\u0161", "\u2020", "\uFB01")
 
-    # Identify non-ASCII u-codes too
-    non_ascii_ucodes <- stringi::stri_escape_unicode(str = non_ascii_letters)
-    
-    # Make an empty vector
-    remaining_letters <- c()
-    
-    # Identify any positions that contain non-ASCII letters
-    for(i in seq_along(along.with = remaining)){
-      if( any(stringr::str_detect(string = remaining[i], pattern = c(non_ascii_letters, non_ascii_ucodes))) ){
-        remaining_letters <- c(remaining_letters, i) }
+    # Remove each non-ASCII letter from the 'remaining' vector (don't want them to come up as a warning)
+    ## Only the letters are removed so other non-ASCII characters in the same element still give a warning
+    for(letter in non_ascii_letters){
+      remaining <- gsub(pattern = letter, replacement = "", x = remaining, fixed = TRUE)
     }
-    
-    # Remove non-ASCII letters from the 'remaining' vector (don't want them to come up as a warning)
-    remaining <- remaining[(remaining_letters * -1)] }
-  
+  }
+
+  # Identify the unique non-ASCII characters that are left
+  remaining_chars <- unique(unlist(stringr::str_extract_all(string = remaining, pattern = "[^[:ascii:]]")))
+
   # Give a warning if any are found
-  if(length(remaining) != 0){
-    warning("Failed to replace the following non-ASCII characters: ", 
-      paste0("'", remaining, "'", collapse = ", "),
+  if(length(remaining_chars) != 0){
+    warning("Failed to replace the following non-ASCII characters: ",
+      paste0("'", remaining_chars, "'", collapse = ", "),
       "\nHexadecimal codes for these characters are as follows: ",
-      paste0("'", stringi::stri_escape_unicode(remaining), "'", collapse = ", "),
+      paste0("'", stringi::stri_escape_unicode(remaining_chars), "'", collapse = ", "),
       "\n\nPlease open a GitHub Issue if you'd like this function to support a particular replacement for this character") }
   
   # Return that final vector
