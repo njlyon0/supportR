@@ -30,6 +30,10 @@ test_that("Errors work as desired", {
   expect_error(supportR::ordination(mod = nms_mod, grps = NULL))
   expect_error(supportR::ordination(mod = pcoa_mod, grps = as.data.frame(1:5)))
   expect_error(supportR::ordination(mod = pcoa_mod, grps = unique(data$treatment)))
+  expect_error(supportR::ordination(mod = pcoa_mod, grps = rep(x = letters[1:11], length.out = nrow(varespec))))
+
+  # Factor groups should *not* return an error
+  expect_no_error(supportR::ordination(mod = pcoa_mod, grps = as.factor(data$treatment)))
 })
 
 # Warning testing
@@ -65,7 +69,56 @@ test_that("Warnings work as desired", {
 #   # No messages in function
 # })
 
-# # Output testing
-# test_that("Outputs are as expected", {
-#   # No output testing yet (should just make a base plot)
-# })
+# Output testing
+test_that("Outputs are as expected", {
+
+  # Necessary prep work
+  # Define default colors
+  default_cols <- c('#41b6c4', '#c51b7d', '#7fbc41', '#d73027', '#4575b4',
+    '#e08214', '#8073ac', '#f1b6da', '#b8e186', '#8c96c6')
+
+  # Identify aesthetics for groups that are *not* in alphabetical order
+  unsorted_aes <- supportR:::ordination_aes(grp_names = c("b", "a", "c"), bonus_args = list())
+
+  # Colors should follow the group name (not the position)
+  expect_equal(unname(unsorted_aes$line_cols[c("a", "b", "c")]), default_cols[c(2, 1, 3)])
+  expect_equal(unname(unsorted_aes$pt_cols[c("a", "b", "c")]), default_cols[c(2, 1, 3)])
+
+  # Too few user-supplied values should be re-used (not filled with NA)
+  col_aes <- supportR:::ordination_aes(grp_names = c("w", "x", "y", "z"), bonus_args = list(col = "black"))
+  expect_equal(unname(col_aes$line_cols), rep(x = "black", times = 4))
+  bg_aes <- supportR:::ordination_aes(grp_names = c("w", "x", "y", "z"), bonus_args = list(bg = c("red", "blue")))
+  expect_equal(unname(bg_aes$pt_cols), c("red", "blue", "red", "blue"))
+  pch_aes <- supportR:::ordination_aes(grp_names = c("x", "y", "z"), bonus_args = list(pch = 21))
+  expect_equal(unname(pch_aes$shapes), rep(x = 21, times = 3))
+
+  # User-supplied aesthetics should be removed from the other arguments
+  expect_equal(names(bg_aes$bonus_args), character(0))
+})
+
+# Argument scoping testing
+test_that("Arguments defined inside another function are found", {
+
+  # Necessary prep work
+  # Use data from the vegan package
+  utils::data("varespec", package = 'vegan')
+
+  # Make some columns of known number of groups
+  treatment <- c(rep.int("Trt1", (nrow(varespec)/4)),
+                 rep.int("Trt2", (nrow(varespec)/4)),
+                 rep.int("Trt3", (nrow(varespec)/4)),
+                 rep.int("Trt4", (nrow(varespec)/4)))
+
+  # Get a distance matrix from the data and perform PCoA
+  dist <- vegan::vegdist(varespec, method = 'kulczynski')
+  pcoa_mod <- ape::pcoa(dist)
+
+  # Make a function that defines colors inside of itself
+  wrapper_fxn <- function(){
+    my_cols <- c("red", "blue", "purple", "orange")
+    supportR::ordination(mod = pcoa_mod, grps = treatment, bg = my_cols)
+  }
+
+  # Actual testing
+  expect_no_error(wrapper_fxn())
+})
