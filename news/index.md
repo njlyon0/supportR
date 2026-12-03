@@ -5,6 +5,52 @@
 This is the development version. Changes from the preceding version will
 be identified here as they are made.
 
+### Bug Fixes
+
+- [`replace_non_ascii()`](https://njlyon0.github.io/supportR/reference/replace_non_ascii.md)
+  does not give a false-positive warning when `NA` is in the input
+  vector
+- [`replace_non_ascii()`](https://njlyon0.github.io/supportR/reference/replace_non_ascii.md)
+  warns about characters without a replacement when
+  `include_letters = FALSE`
+- [`ordination()`](https://njlyon0.github.io/supportR/reference/ordination.md)
+  correctly assigns point shape and point/ellipse color to groups in
+  non-alphabetical order
+- [`nms_ord()`](https://njlyon0.github.io/supportR/reference/nms_ord.md)
+  and
+  [`pcoa_ord()`](https://njlyon0.github.io/supportR/reference/pcoa_ord.md)
+  correctly assign legend shape and color to groups in non-alphabetical
+  order
+- [`safe_rename()`](https://njlyon0.github.io/supportR/reference/safe_rename.md)
+  gives the same result regardless of the order of `bad_names` and
+  returns an error if renaming would create duplicate column names
+- [`summary_table()`](https://njlyon0.github.io/supportR/reference/summary_table.md)
+  correctly handles `NA` response values when calculating sample size /
+  standard error
+- [`num_check()`](https://njlyon0.github.io/supportR/reference/num_check.md)
+  rejects factor columns (instead of silently checking the factor level
+  integers)
+- [`array_melt()`](https://njlyon0.github.io/supportR/reference/array_melt.md)returns
+  columns in the order “x”, “y”, “z”, “value”, and no longer crops names
+  when the array has only one “z”
+- [`date_format_guess()`](https://njlyon0.github.io/supportR/reference/date_format_guess.md)
+  no longer returns “NA/year” for dates that don’t match any frequency
+  rule and no longer assigns a year position to dates without a 4-digit
+  year
+- [`github_ls()`](https://njlyon0.github.io/supportR/reference/github_ls.md)
+  lists the contents of every folder when two or more folders have the
+  same name
+- [`github_tree()`](https://njlyon0.github.io/supportR/reference/github_tree.md)
+  only excludes folders whose name exactly matches `exclude` and reports
+  the correct number of excluded items
+- [`spellcheck_quarto()`](https://njlyon0.github.io/supportR/reference/spellcheck_quarto.md)
+  works when `path` is not the working directory and only checks files
+  with the `.qmd` file extension
+- [`tabularize_md()`](https://njlyon0.github.io/supportR/reference/tabularize_md.md)
+  only identifies headings from hashtags at the start of a line (and not
+  in code blocks), keeps repeated lines, and does not carry lower-level
+  headings into a new higher-level section
+
 ## supportR Version 1.6.1
 
 CRAN release: 2026-09-18
@@ -13,7 +59,7 @@ CRAN release: 2026-09-18
 
 - [`spellcheck_quarto()`](https://njlyon0.github.io/supportR/reference/spellcheck_quarto.md)
   runs
-  [`spelling::spell_check_files()`](https://docs.ropensci.org/spelling//reference/spell_check_files.html)
+  [`spelling::spell_check_files()`](https://docs.ropensci.org/spelling/reference/spell_check_files.html)
   on all Quarto files (`.qmd`) that would be rendered (e.g., to make a
   website)
 

@@ -25,7 +25,8 @@ replace_non_ascii(x = NULL, include_letters = FALSE)
 - include_letters:
 
   (logical) whether to include letters with accents (e.g., u with an
-  umlaut, etc.). Defaults to `FALSE`
+  umlaut, etc.). Defaults to `FALSE`. If `FALSE`, non-ASCII letters are
+  left unchanged and do not trigger the warning
 
 ## Value
 
@@ -37,9 +38,9 @@ ASCII equivalents
 ``` r
 # Make a vector of the hexadecimal codes for several non-ASCII characters
 ## This function accepts the characters themselves but CRAN checks do not
-non_ascii <- c("\u201C", "\u00AC", "\u00D7")
+non_ascii <- c("\u201C", "\u00AC", "\u00D7", NA)
 
 # Invoke function
-(ascii <- supportR::replace_non_ascii(x = non_ascii))
-#> [1] "\"" "-"  "x" 
+(ascii <- replace_non_ascii(x = non_ascii, include_letters = TRUE))
+#> [1] "\"" "-"  "x"  NA  
 ```

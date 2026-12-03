@@ -21,8 +21,9 @@ github_tree(repo = NULL, exclude = NULL, quiet = FALSE)
 
 - exclude:
 
-  (character) vector of folder names to exclude from the file tree. If
-  `NULL` (the default) no folders are excluded
+  (character) vector of folder names to exclude from the file tree.
+  Names must match the folder name exactly and every folder with that
+  name is excluded. If `NULL` (the default) no folders are excluded
 
 - quiet:
 

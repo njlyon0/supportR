@@ -60,7 +60,7 @@ googledrive::drive_auth()
 
 # Use `rmd_export()` to knit and export an .Rmd file
 supportR::rmd_export(rmd = "my_markdown.Rmd",  in_path = getwd(), out_path = getwd(),
-                     out_name = "my_markdown", out_type = "html",
-                     drive_link = "<Google Drive folder URL>")
+ out_name = "my_markdown", out_type = "html",
+ drive_link = "<Google Drive folder URL>")
 } # }
 ```

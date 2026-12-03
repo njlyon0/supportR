@@ -48,6 +48,10 @@
 - [`ordination()`](https://njlyon0.github.io/supportR/reference/ordination.md)
   : Create an Ordination with Ellipses for Groups
 
+- [`ordination_aes()`](https://njlyon0.github.io/supportR/reference/ordination_aes.md)
+  : Identify Point / Line Colors and Point Shapes for Each Ordination
+  Group
+
 - [`pcoa_ord()`](https://njlyon0.github.io/supportR/reference/pcoa_ord.md)
   **\[superseded\]** : Publication-Quality Principal Coordinates
   Analysis (PCoA) Ordinations

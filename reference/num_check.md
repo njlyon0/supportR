@@ -20,7 +20,8 @@ num_check(data = NULL, col = NULL)
 - col:
 
   (character or numeric) name(s) or column number(s) of the column(s)
-  containing putative numbers in the data object
+  containing putative numbers in the data object. Factor columns are not
+  supported
 
 ## Value
 

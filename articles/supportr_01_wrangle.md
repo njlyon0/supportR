@@ -65,9 +65,9 @@ supportR::summary_table(data = penguins, groups = c("species", "island"),
 #>     species    island  mean std_dev sample_size std_error
 #> 1    Adelie    Biscoe 38.98    2.48          44      0.37
 #> 2    Adelie     Dream 38.50    2.47          56      0.33
-#> 3    Adelie Torgersen 38.95    3.03          52      0.42
-#> 4 Chinstrap     Dream 48.83    3.34          68      0.41
-#> 5    Gentoo    Biscoe 47.50    3.08         124      0.28
+#> 3    Adelie Torgersen 38.95    3.03          51      0.42
+#> 4 Chinstrap     Dream 48.83    3.34          68      0.40
+#> 5    Gentoo    Biscoe 47.50    3.08         123      0.28
 ```
 
 ### Safely Rename Columns
@@ -181,11 +181,11 @@ melted <- supportR::array_melt(array = g)
 
 # Look at that top of that
 head(melted)
-#>       z     y     x value
-#> 1 Mat_1 Col_1 Row_1     5
-#> 2 Mat_1 Col_1 Row_2    10
-#> 3 Mat_1 Col_1 Row_3    13
-#> 4 Mat_1 Col_2 Row_1     9
-#> 5 Mat_1 Col_2 Row_2    11
-#> 6 Mat_1 Col_2 Row_3    14
+#>       x     y     z value
+#> 1 Col_1 Row_1 Mat_1     5
+#> 2 Col_2 Row_1 Mat_1     9
+#> 3 Col_3 Row_1 Mat_1     3
+#> 4 Col_1 Row_2 Mat_1    10
+#> 5 Col_2 Row_2 Mat_1    11
+#> 6 Col_3 Row_2 Mat_1    12
 ```

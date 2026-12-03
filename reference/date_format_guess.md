@@ -59,19 +59,13 @@ date_format_guess(
 ``` r
 # Create dataframe of example ambiguous dates & grouping variable
 my_df <- data.frame('data_enterer' = c('person A', 'person B',
-                                       'person B', 'person B',
-                                       'person C', 'person D',
-                                       'person E', 'person F',
-                                       'person G'),
-                    'bad_dates' = c('2022.13.08', '2021/2/02',
-                                    '2021/2/03', '2021/2/04',
-                                    '1899/1/15', '10-31-1901',
-                                    '26/11/1901', '08.11.2004',
-                                    '6/10/02'))
+   'person B', 'person B', 'person C', 'person D', 'person E', 'person F', 'person G'),
+ 'bad_dates' = c('2022.13.08', '2021/2/02', '2021/2/03', '2021/2/04',
+   '1899/1/15', '10-31-1901', '26/11/1901', '08.11.2004', '6/10/02'))
 
 # Now we can invoke the function!
 supportR::date_format_guess(data = my_df, date_col = "bad_dates",
-                            group_col = "data_enterer", return = "dataframe")
+ group_col = "data_enterer", return = "dataframe")
 #> Returning dataframe of data format guesses
 #>   data_enterer  bad_dates     format_guess
 #> 1     person A 2022.13.08   year/day/month
@@ -86,7 +80,7 @@ supportR::date_format_guess(data = my_df, date_col = "bad_dates",
 
 # If preferred, do it without groups and return a vector
 supportR::date_format_guess(data = my_df, date_col = "bad_dates",
-                            groups = FALSE, return = "vector")
+ groups = FALSE, return = "vector")
 #> Defining 'groups' is strongly recommended! If none exist, consider adding a single artificial group shared by all rows then re-run this function
 #> Returning vector of data format guesses
 #> [1] "year/day/month"   "FORMAT UNCERTAIN" "FORMAT UNCERTAIN" "FORMAT UNCERTAIN"

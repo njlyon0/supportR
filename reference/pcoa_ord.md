@@ -111,9 +111,9 @@ resp <- varespec
 
 # Make some columns of known number of groups
 factor_4lvl <- c(rep.int("Trt1", (nrow(resp)/4)),
-                 rep.int("Trt2", (nrow(resp)/4)),
-                 rep.int("Trt3", (nrow(resp)/4)),
-                 rep.int("Trt4", (nrow(resp)/4)))
+ rep.int("Trt2", (nrow(resp)/4)),
+ rep.int("Trt3", (nrow(resp)/4)),
+  rep.int("Trt4", (nrow(resp)/4)))
 
 # And combine them into a single data object
 data <- cbind(factor_4lvl, resp)

@@ -1,7 +1,7 @@
 # Check the Spelling of All Quarto Files in a Given Directory
 
 Runs
-[`spelling::spell_check_files`](https://docs.ropensci.org/spelling//reference/spell_check_files.html)
+[`spelling::spell_check_files`](https://docs.ropensci.org/spelling/reference/spell_check_files.html)
 on all Quarto (.qmd) files in folders that would be rendered when
 rendering a Quarto project (i.e., folders that do not begin with an
 underscore).

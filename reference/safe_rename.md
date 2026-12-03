@@ -28,7 +28,7 @@ safe_rename(data = NULL, bad_names = NULL, good_names = NULL)
 
   (character) vector of column names to use as replacements for data
   object. Order does not need to match data column order but *must*
-  match the `good_names` vector order
+  match the `bad_names` vector order
 
 ## Value
 

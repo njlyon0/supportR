@@ -5,8 +5,9 @@ Coordinate Analysis (PCoA) for up to 10 groups. Draws an ellipse around
 the standard deviation of the points in each group. By default, assigns
 a unique color (colorblind-safe) and point shape for each group. If the
 user supplies colors/shapes then the function can support more than 10
-groups. For NMS ordinations, includes the stress as the legend title
-(see
+groups. If the user supplies fewer colors/shapes than there are groups,
+the supplied values are re-used. For NMS ordinations, includes the
+stress as the legend title (see
 [`?vegan::metaMDS`](https://vegandevs.github.io/vegan/reference/metaMDS.html)
 for explanation of "stress"). For PCoA ordinations includes the percent
 variation explained parenthetically in the axis labels.
@@ -27,8 +28,8 @@ ordination(mod = NULL, grps = NULL, ...)
 
 - grps:
 
-  (vector) vector of categorical groups for data. Must be same length as
-  number of rows in original data object
+  (vector or factor) vector of categorical groups for data. Must be same
+  length as number of rows in original data object
 
 - ...:
 
@@ -53,9 +54,9 @@ utils::data("varespec", package = 'vegan')
 
 # Make some columns of known number of groups
 treatment <- c(rep.int("Trt1", (nrow(varespec)/4)),
-               rep.int("Trt2", (nrow(varespec)/4)),
-               rep.int("Trt3", (nrow(varespec)/4)),
-               rep.int("Trt4", (nrow(varespec)/4)))
+ rep.int("Trt2", (nrow(varespec)/4)),
+ rep.int("Trt3", (nrow(varespec)/4)),
+ rep.int("Trt4", (nrow(varespec)/4)))
 
 # And combine them into a single data object
 data <- cbind(treatment, varespec)
@@ -77,11 +78,11 @@ nms_mod <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2
 #> ... Procrustes: rmse 4.052297e-06  max resid 1.763271e-05 
 #> ... Similar to previous best
 #> Run 5 stress 0.1000211 
-#> ... Procrustes: rmse 5.817102e-07  max resid 2.50098e-06 
+#> ... Procrustes: rmse 5.817261e-07  max resid 2.50098e-06 
 #> ... Similar to previous best
 #> Run 6 stress 0.1616352 
 #> Run 7 stress 0.1000211 
-#> ... Procrustes: rmse 3.830352e-07  max resid 1.366122e-06 
+#> ... Procrustes: rmse 3.830473e-07  max resid 1.366122e-06 
 #> ... Similar to previous best
 #> Run 8 stress 0.1000211 
 #> ... Procrustes: rmse 8.692326e-06  max resid 3.779172e-05 
@@ -103,17 +104,17 @@ nms_mod <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2
 #> Run 15 stress 0.1532704 
 #> Run 16 stress 0.1000211 
 #> ... New best solution
-#> ... Procrustes: rmse 5.073255e-06  max resid 2.188445e-05 
+#> ... Procrustes: rmse 5.073256e-06  max resid 2.188445e-05 
 #> ... Similar to previous best
 #> Run 17 stress 0.1000211 
-#> ... Procrustes: rmse 4.585748e-06  max resid 1.96768e-05 
+#> ... Procrustes: rmse 4.585749e-06  max resid 1.96768e-05 
 #> ... Similar to previous best
 #> Run 18 stress 0.1000211 
-#> ... Procrustes: rmse 5.191166e-06  max resid 2.179527e-05 
+#> ... Procrustes: rmse 5.191165e-06  max resid 2.179527e-05 
 #> ... Similar to previous best
 #> Run 19 stress 0.1000211 
 #> ... New best solution
-#> ... Procrustes: rmse 1.657658e-06  max resid 5.468007e-06 
+#> ... Procrustes: rmse 1.657663e-06  max resid 5.468007e-06 
 #> ... Similar to previous best
 #> Run 20 stress 0.1000211 
 #> ... Procrustes: rmse 1.148052e-05  max resid 4.585103e-05 
@@ -122,13 +123,13 @@ nms_mod <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2
 
 # Create PCoA ordination (with optional agruments)
 supportR::ordination(mod = pcoa_mod, grps = data$treatment, 
-                     bg = c("red", "blue", "purple", "orange"),
-                     lty = 2, col = "black")
+ bg = c("red", "blue", "purple", "orange"),
+ lty = 2, col = "black")
 
 
 # Create NMS ordination
 supportR::ordination(mod = nms_mod, grps = data$treatment, alpha = 0.3, 
-                     x = "topright", legend = LETTERS[1:4])
+ x = "topright", legend = LETTERS[1:4])
 
 # }
 ```

@@ -111,9 +111,9 @@ resp <- varespec
 
 # Make some columns of known number of groups
 factor_4lvl <- c(rep.int("Trt1", (nrow(resp)/4)),
-                 rep.int("Trt2", (nrow(resp)/4)),
-                 rep.int("Trt3", (nrow(resp)/4)),
-                 rep.int("Trt4", (nrow(resp)/4)))
+ rep.int("Trt2", (nrow(resp)/4)),
+ rep.int("Trt3", (nrow(resp)/4)),
+ rep.int("Trt4", (nrow(resp)/4)))
 
 # And combine them into a single data object
 data <- cbind(factor_4lvl, resp)
@@ -129,12 +129,12 @@ mds <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2, tr
 #> Run 4 stress 0.1613668 
 #> Run 5 stress 0.1000211 
 #> ... New best solution
-#> ... Procrustes: rmse 3.277057e-06  max resid 1.416261e-05 
+#> ... Procrustes: rmse 3.277054e-06  max resid 1.416261e-05 
 #> ... Similar to previous best
 #> Run 6 stress 0.1607499 
 #> Run 7 stress 0.1000211 
 #> ... New best solution
-#> ... Procrustes: rmse 3.547968e-07  max resid 1.025797e-06 
+#> ... Procrustes: rmse 3.547838e-07  max resid 1.025797e-06 
 #> ... Similar to previous best
 #> Run 8 stress 0.1000211 
 #> ... Procrustes: rmse 6.553308e-06  max resid 2.717474e-05 
@@ -143,7 +143,7 @@ mds <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2, tr
 #> ... Procrustes: rmse 1.847283e-05  max resid 5.887532e-05 
 #> ... Similar to previous best
 #> Run 10 stress 0.1000211 
-#> ... Procrustes: rmse 1.638284e-06  max resid 6.797019e-06 
+#> ... Procrustes: rmse 1.638287e-06  max resid 6.797019e-06 
 #> ... Similar to previous best
 #> Run 11 stress 0.1607505 
 #> Run 12 stress 0.2186732 
@@ -155,7 +155,7 @@ mds <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2, tr
 #> ... Similar to previous best
 #> Run 15 stress 0.1000211 
 #> ... New best solution
-#> ... Procrustes: rmse 3.514954e-06  max resid 1.498052e-05 
+#> ... Procrustes: rmse 3.514953e-06  max resid 1.498052e-05 
 #> ... Similar to previous best
 #> Run 16 stress 0.1000211 
 #> ... Procrustes: rmse 1.420825e-05  max resid 6.162886e-05 
@@ -172,8 +172,8 @@ mds <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2, tr
 
 # With the scaled object and original dataframe we can use this function
 nms_ord(mod = mds, groupcol = data$factor_4lvl,
-                title = '4-Level NMS', leg_pos = 'topright',
-                leg_cont = as.character(1:4))
+ title = '4-Level NMS', leg_pos = 'topright',
+ leg_cont = as.character(1:4))
 
 # }
 ```
