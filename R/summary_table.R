@@ -40,9 +40,6 @@ summary_table <- function(data = NULL, groups = NULL, response = NULL,
     warning("'round_digits' must be an integer. Defaulting to 2")
     round_digits <- 2 }
   
-  # Silence `dplr::summarize`
-  options(dplyr.summarise.inform = FALSE)
-  
   # Create a summary table
   tidy <- data %>%
     # Group by provided grouping variables
@@ -53,9 +50,12 @@ summary_table <- function(data = NULL, groups = NULL, response = NULL,
         digits = round_digits),
       std_dev = round(stats::sd(!!rlang::ensym(response), na.rm = TRUE),
         digits = round_digits),
-      sample_size = dplyr::n(),
+      # Count only non-NA values of the response (matches the mean and standard deviation)
+      sample_size = sum(!is.na(!!rlang::ensym(response))),
       std_error = round((std_dev / sqrt(sample_size)),
-        digits = round_digits)) %>%
+        digits = round_digits),
+      # Drop grouping (also silences the `dplyr::summarize` grouping message)
+      .groups = "drop") %>%
     # Make it a dataframe
     as.data.frame()
   
