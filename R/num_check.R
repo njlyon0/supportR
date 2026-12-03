@@ -3,7 +3,7 @@
 #' @description Identifies any elements in the column(s) that would be changed to NA if `as.numeric` is used on the column(s). This is useful for quickly identifying only the "problem" entries of ostensibly numeric column(s) that is/are read in as a character.
 #'
 #' @param data (dataframe) object containing at least one column of supposed numbers
-#' @param col (character or numeric) name(s) or column number(s) of the column(s) containing putative numbers in the data object
+#' @param col (character or numeric) name(s) or column number(s) of the column(s) containing putative numbers in the data object. Factor columns are not supported
 #'
 #' @return (list) malformed numbers from each supplied column in separate list elements
 #' @export
@@ -34,6 +34,20 @@ num_check <- function(data = NULL, col = NULL) {
   
   # Make data a dataframe
   df <- as.data.frame(data)
+
+  # Identify any factor columns
+  ## `as.numeric` returns the factor level codes (not the values) so these can't be checked
+  fct_cols <- NULL
+  for(k in seq_along(col)){
+    if(is.factor(df[, col[k]]) == TRUE){
+      fct_cols <- c(fct_cols, col[k])
+    }
+  }
+
+  # Error out if any are found
+  if(length(fct_cols) != 0)
+    stop("'col' must not include factor columns. Convert these to character first: '",
+      paste(fct_cols, collapse = "', '"), "'")
 
   # For each supplied column...
   for(k in seq_along(col)) {
