@@ -4,8 +4,8 @@
 #' 
 #' @param data (dataframe or dataframe-like) object with column names that match the values passed to the `bad_names` argument
 #' @param bad_names (character) vector of column names to replace in original data object. Order does not need to match data column order but *must* match the `good_names` vector order
-#' @param good_names (character) vector of column names to use as replacements for data object. Order does not need to match data column order but *must* match the `good_names` vector order
-#' 
+#' @param good_names (character) vector of column names to use as replacements for data object. Order does not need to match data column order but *must* match the `bad_names` vector order
+#'
 #' @return (dataframe or dataframe-like) with renamed columns
 #' 
 #' @export
@@ -32,20 +32,44 @@ safe_rename <- function(data = NULL, bad_names = NULL, good_names = NULL){
   if(is.null(good_names) || is.character(good_names) != TRUE || length(good_names) != length(bad_names))
     stop("'good_names' must be a character vector with the same number of elements as 'bad_names'")
   
-  # Duplicate data
-  renamed_data <- data
-  
+  # Error check for duplicated bad names
+  if(any(duplicated(bad_names)) == TRUE)
+    stop("'bad_names' must not contain duplicates: '",
+      paste(unique(bad_names[duplicated(bad_names)]), collapse = "', '"), "'")
+
+  # Identify the original column names
+  ## Each bad name is matched against these (not against already-replaced names)
+  old_names <- names(data)
+
+  # Duplicate the original column names
+  new_names <- old_names
+
   # Loop across provided bad names
   for(k in seq_along(bad_names)){
-    
+
     # Identify single bad name and corresponding good name
     single_bad <- bad_names[k]
     single_good <- good_names[k]
-    
+
     # Replace that bad name
-    names(renamed_data)[names(renamed_data) == single_bad] <- single_good
-    
+    new_names[old_names == single_bad] <- single_good
+
   } # Close loop
-  
+
+  # Identify any column names that would be duplicated by the renaming
+  dup_names <- unique(new_names[duplicated(new_names)])
+  bad_dups <- dup_names[dup_names %in% good_names]
+
+  # Error out if any are found
+  if(length(bad_dups) != 0)
+    stop("Renaming would create duplicate column names: '",
+      paste(bad_dups, collapse = "', '"), "'")
+
+  # Duplicate data
+  renamed_data <- data
+
+  # Assign the new names
+  names(renamed_data) <- new_names
+
   # Return the renamed data object
   return(renamed_data) }
