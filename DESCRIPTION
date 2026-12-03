@@ -1,8 +1,8 @@
 Package: supportR
 Type: Package
 Title: Support Functions for Wrangling and Visualization
-Version: 1.6.1.900
-Date: 2026-09-17
+Version: 1.6.2
+Date: 2026-12-03
 Authors@R: c(
     person(given = "Nicholas J",
            family = "Lyon",
