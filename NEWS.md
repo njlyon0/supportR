@@ -7,6 +7,7 @@ This is the development version. Changes from the preceding version will be iden
 - `replace_non_ascii()` does not give a false-positive warning when `NA` is in the input vector
 - `ordination()` correctly assigns point shape and point/ellipse color to groups in non-alphabetical order
 - `nms_ord()` and `pcoa_ord()` correctly assign legend shape and color to groups in non-alphabetical order
+- `safe_rename()` gives the same result regardless of the order of `bad_names` and returns an error if renaming would create duplicate column names
 
 # supportR Version 1.6.1
 
