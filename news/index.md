@@ -2,6 +2,12 @@
 
 ## supportR Version 1.6.2
 
+### Performance Improvements
+
+- [`replace_non_ascii()`](https://njlyon0.github.io/supportR/reference/replace_non_ascii.md)
+  is much faster for vectors where most elements have few/no non-ASCII
+  characters
+
 ### Bug Fixes
 
 - [`replace_non_ascii()`](https://njlyon0.github.io/supportR/reference/replace_non_ascii.md)
