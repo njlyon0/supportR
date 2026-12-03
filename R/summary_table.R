@@ -52,9 +52,9 @@ summary_table <- function(data = NULL, groups = NULL, response = NULL,
         digits = round_digits),
       # Count only non-NA values of the response (matches the mean and standard deviation)
       sample_size = sum(!is.na(!!rlang::ensym(response))),
-      std_error = round((std_dev / sqrt(sample_size)),
+      # Need to re-calculate SD because it is rounded when it's made a column
+      std_error = round((stats::sd(!!rlang::ensym(response), na.rm = TRUE) / sqrt(sample_size)),
         digits = round_digits),
-      # Drop grouping (also silences the `dplyr::summarize` grouping message)
       .groups = "drop") %>%
     # Make it a dataframe
     as.data.frame()
