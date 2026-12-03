@@ -8,6 +8,7 @@ This is the development version. Changes from the preceding version will be iden
 - `ordination()` correctly assigns point shape and point/ellipse color to groups in non-alphabetical order
 - `nms_ord()` and `pcoa_ord()` correctly assign legend shape and color to groups in non-alphabetical order
 - `safe_rename()` gives the same result regardless of the order of `bad_names` and returns an error if renaming would create duplicate column names
+- `summary_table()` correctly handles `NA` response values when calculating sample size / standard error
 
 # supportR Version 1.6.1
 
