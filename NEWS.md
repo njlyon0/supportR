@@ -5,6 +5,7 @@ This is the development version. Changes from the preceding version will be iden
 ## Bug Fixes
 
 - `replace_non_ascii()` does not give a false-positive warning when `NA` is in the input vector
+- `ordination()` correctly assigns point shape and point/ellipse color to groups in non-alphabetical order
 
 # supportR Version 1.6.1
 
