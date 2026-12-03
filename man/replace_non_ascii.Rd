@@ -20,9 +20,9 @@ Finds all non-ASCII (American Standard Code for Information Interchange) charact
 \examples{
 # Make a vector of the hexadecimal codes for several non-ASCII characters
 ## This function accepts the characters themselves but CRAN checks do not
-non_ascii <- c("\u201C", "\u00AC", "\u00D7")
+non_ascii <- c("\u201C", "\u00AC", "\u00D7", NA)
 
 # Invoke function
-(ascii <- supportR::replace_non_ascii(x = non_ascii))
+(ascii <- replace_non_ascii(x = non_ascii, include_letters = TRUE))
 
 }

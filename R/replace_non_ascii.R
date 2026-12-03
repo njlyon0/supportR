@@ -12,10 +12,10 @@
 #' @examples
 #' # Make a vector of the hexadecimal codes for several non-ASCII characters
 #' ## This function accepts the characters themselves but CRAN checks do not
-#' non_ascii <- c("\u201C", "\u00AC", "\u00D7")
+#' non_ascii <- c("\u201C", "\u00AC", "\u00D7", NA)
 #' 
 #' # Invoke function
-#' (ascii <- supportR::replace_non_ascii(x = non_ascii))
+#' (ascii <- replace_non_ascii(x = non_ascii, include_letters = TRUE))
 #' 
 replace_non_ascii <- function(x = NULL, include_letters = FALSE){
   
@@ -196,7 +196,8 @@ replace_non_ascii <- function(x = NULL, include_letters = FALSE){
   q <- gsub(pattern = "\u03C9", replacement = "omega", x = q)
   
   # See if any are not replaced manually above
-  remaining <- q[stringr::str_detect(string = q, pattern = "[^[:ascii:]]") == TRUE]
+  remaining_notna <- q[!is.na(q)]
+  remaining <- remaining_notna[stringr::str_detect(string = remaining_notna, pattern = "[^[:ascii:]]") == TRUE]
   
   # Remove letters from this vector if the user doesn't want them replaced
   if(include_letters != TRUE){
