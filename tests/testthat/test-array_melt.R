@@ -2,25 +2,25 @@
 ## testthat::test_file(file.path("tests", "testthat", "test-array_melt.R"))
 
 # Error testing
-test_that("Errors work as desired", {
-  expect_error(supportR::array_melt(array = NULL))
-  expect_error(supportR::array_melt(array = data.frame("x" = 1:3)))
+testthat::test_that("Errors work as desired", {
+  testthat::expect_error(supportR::array_melt(array = NULL))
+  testthat::expect_error(supportR::array_melt(array = data.frame("x" = 1:3)))
 })
 
 # # Warning testing
-# test_that("Warnings work as desired", {
+# testthat::test_that("Warnings work as desired", {
 #   # No warnings in this function
-#   expect_warning()
+#   testthat::expect_warning()
 # })
 
 # # Message testing
-# test_that("Messages work as desired", {
+# testthat::test_that("Messages work as desired", {
 #   # No messages in this function
-#   expect_message()
+#   testthat::expect_message()
 # })
 
 # Output testing
-test_that("Outputs are as expected", {
+testthat::test_that("Outputs are as expected", {
   
   # Make data to fill the array
   vec1 <- c(5, 9, 3)
@@ -39,5 +39,5 @@ test_that("Outputs are as expected", {
   melted_df <- supportR::array_melt(array = g)
   
   # Test various facets of output
-  expect_true(class(melted_df) == "data.frame")
+  testthat::expect_true(class(melted_df) == "data.frame")
 })

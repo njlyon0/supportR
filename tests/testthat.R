@@ -9,4 +9,4 @@
 library(testthat)
 library(supportR)
 
-test_check("supportR")
+testthat::test_check("supportR")

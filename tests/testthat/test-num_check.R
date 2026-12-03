@@ -2,7 +2,7 @@
 ## testthat::test_file(file.path("tests", "testthat", "test-num_check.R"))
 
 # Error testing
-test_that("Errors work as desired", {
+testthat::test_that("Errors work as desired", {
   
   # Make a dataframe to test the function
   fish <- data.frame("species" = c("salmon", "bass", "halibut", "eel"), 
@@ -11,19 +11,19 @@ test_that("Errors work as desired", {
                      "third_count" = c(NA, "Y", "typo", "2"))
   
   # Inputs checking
-  expect_error(supportR::num_check(data = NULL, col = "count"))
-  expect_error(supportR::num_check(data = fish, col = NULL))
-  expect_error(supportR::num_check(data = as.matrix(fish), col = "count"))
+  testthat::expect_error(supportR::num_check(data = NULL, col = "count"))
+  testthat::expect_error(supportR::num_check(data = fish, col = NULL))
+  testthat::expect_error(supportR::num_check(data = as.matrix(fish), col = "count"))
 })
 
 # # Warning testing
-# test_that("Warnings work as desired", {
+# testthat::test_that("Warnings work as desired", {
 #   # No warnings in this function
-#   expect_warning()
+#   testthat::expect_warning()
 # })
 
 # Message testing
-test_that("Messages work as desired", {
+testthat::test_that("Messages work as desired", {
   
   # Make a dataframe to test the function
   fish <- data.frame("species" = c("salmon", "bass", "halibut", "eel"), 
@@ -32,11 +32,11 @@ test_that("Messages work as desired", {
                      "third_count" = c(NA, "Y", "typo", "2"))
   
   # Primary output is the message produced my malformed entries
-  expect_message(supportR::num_check(data = fish, col = c("count")))
+  testthat::expect_message(supportR::num_check(data = fish, col = c("count")))
 })
 
 # Output testing
-test_that("Outputs are as expected", {
+testthat::test_that("Outputs are as expected", {
   
   # Make a dataframe to test the function
   fish <- data.frame("species" = c("salmon", "bass", "halibut", "eel"), 
@@ -48,5 +48,5 @@ test_that("Outputs are as expected", {
   bad_values <- suppressMessages(supportR::num_check(data = fish, col = c("count", "num_col2", "third_count")))
   
   # Output testing
-  expect_equal(class(bad_values), "list")
+  testthat::expect_equal(class(bad_values), "list")
 })

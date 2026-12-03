@@ -2,7 +2,7 @@
 ## testthat::test_file(file.path("tests", "testthat", "test-ordination.R"))
 
 # Error testing
-test_that("Errors work as desired", {
+testthat::test_that("Errors work as desired", {
   
   # Necessary prep work
   # Use data from the vegan package
@@ -26,18 +26,18 @@ test_that("Errors work as desired", {
   nms_mod <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2, try = 50)
   
   # Actual error testing
-  expect_error(supportR::ordination(mod = NULL, grps = 1:5))
-  expect_error(supportR::ordination(mod = nms_mod, grps = NULL))
-  expect_error(supportR::ordination(mod = pcoa_mod, grps = as.data.frame(1:5)))
-  expect_error(supportR::ordination(mod = pcoa_mod, grps = unique(data$treatment)))
-  expect_error(supportR::ordination(mod = pcoa_mod, grps = rep(x = letters[1:11], length.out = nrow(varespec))))
+  testthat::expect_error(supportR::ordination(mod = NULL, grps = 1:5))
+  testthat::expect_error(supportR::ordination(mod = nms_mod, grps = NULL))
+  testthat::expect_error(supportR::ordination(mod = pcoa_mod, grps = as.data.frame(1:5)))
+  testthat::expect_error(supportR::ordination(mod = pcoa_mod, grps = unique(data$treatment)))
+  testthat::expect_error(supportR::ordination(mod = pcoa_mod, grps = rep(x = letters[1:11], length.out = nrow(varespec))))
 
   # Factor groups should *not* return an error
-  expect_no_error(supportR::ordination(mod = pcoa_mod, grps = as.factor(data$treatment)))
+  testthat::expect_no_error(supportR::ordination(mod = pcoa_mod, grps = as.factor(data$treatment)))
 })
 
 # Warning testing
-test_that("Warnings work as desired", {
+testthat::test_that("Warnings work as desired", {
   
   # Necessary prep work
   # Use data from the vegan package
@@ -61,16 +61,16 @@ test_that("Warnings work as desired", {
   nms_mod <- vegan::metaMDS(data[-1], autotransform = FALSE, expand = FALSE, k = 2, try = 50)
   
   # Actual warning testing
-  expect_warning(supportR::ordination(mod = nms_mod, grps = data$treatment, bad_arg = 555))
+  testthat::expect_warning(supportR::ordination(mod = nms_mod, grps = data$treatment, bad_arg = 555))
 })
 
 # Message testing
-# test_that("Messages work as desired", {
+# testthat::test_that("Messages work as desired", {
 #   # No messages in function
 # })
 
 # Output testing
-test_that("Outputs are as expected", {
+testthat::test_that("Outputs are as expected", {
 
   # Necessary prep work
   # Define default colors
@@ -81,23 +81,23 @@ test_that("Outputs are as expected", {
   unsorted_aes <- supportR:::ordination_aes(grp_names = c("b", "a", "c"), bonus_args = list())
 
   # Colors should follow the group name (not the position)
-  expect_equal(unname(unsorted_aes$line_cols[c("a", "b", "c")]), default_cols[c(2, 1, 3)])
-  expect_equal(unname(unsorted_aes$pt_cols[c("a", "b", "c")]), default_cols[c(2, 1, 3)])
+  testthat::expect_equal(unname(unsorted_aes$line_cols[c("a", "b", "c")]), default_cols[c(2, 1, 3)])
+  testthat::expect_equal(unname(unsorted_aes$pt_cols[c("a", "b", "c")]), default_cols[c(2, 1, 3)])
 
   # Too few user-supplied values should be re-used (not filled with NA)
   col_aes <- supportR:::ordination_aes(grp_names = c("w", "x", "y", "z"), bonus_args = list(col = "black"))
-  expect_equal(unname(col_aes$line_cols), rep(x = "black", times = 4))
+  testthat::expect_equal(unname(col_aes$line_cols), rep(x = "black", times = 4))
   bg_aes <- supportR:::ordination_aes(grp_names = c("w", "x", "y", "z"), bonus_args = list(bg = c("red", "blue")))
-  expect_equal(unname(bg_aes$pt_cols), c("red", "blue", "red", "blue"))
+  testthat::expect_equal(unname(bg_aes$pt_cols), c("red", "blue", "red", "blue"))
   pch_aes <- supportR:::ordination_aes(grp_names = c("x", "y", "z"), bonus_args = list(pch = 21))
-  expect_equal(unname(pch_aes$shapes), rep(x = 21, times = 3))
+  testthat::expect_equal(unname(pch_aes$shapes), rep(x = 21, times = 3))
 
   # User-supplied aesthetics should be removed from the other arguments
-  expect_equal(names(bg_aes$bonus_args), character(0))
+  testthat::expect_equal(names(bg_aes$bonus_args), character(0))
 })
 
 # Argument scoping testing
-test_that("Arguments defined inside another function are found", {
+testthat::test_that("Arguments defined inside another function are found", {
 
   # Necessary prep work
   # Use data from the vegan package
@@ -120,5 +120,5 @@ test_that("Arguments defined inside another function are found", {
   }
 
   # Actual testing
-  expect_no_error(wrapper_fxn())
+  testthat::expect_no_error(wrapper_fxn())
 })
