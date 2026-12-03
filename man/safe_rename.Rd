@@ -11,7 +11,7 @@ safe_rename(data = NULL, bad_names = NULL, good_names = NULL)
 
 \item{bad_names}{(character) vector of column names to replace in original data object. Order does not need to match data column order but \emph{must} match the \code{good_names} vector order}
 
-\item{good_names}{(character) vector of column names to use as replacements for data object. Order does not need to match data column order but \emph{must} match the \code{good_names} vector order}
+\item{good_names}{(character) vector of column names to use as replacements for data object. Order does not need to match data column order but \emph{must} match the \code{bad_names} vector order}
 }
 \value{
 (dataframe or dataframe-like) with renamed columns

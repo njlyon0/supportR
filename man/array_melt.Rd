@@ -7,7 +7,7 @@
 array_melt(array = NULL)
 }
 \arguments{
-\item{array}{(array) array object to melt into a dataframe}
+\item{array}{(array) array object with three dimensions to melt into a dataframe}
 }
 \value{
 (dataframe) object containing the "flattened" array in dataframe format

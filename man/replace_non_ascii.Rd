@@ -9,7 +9,7 @@ replace_non_ascii(x = NULL, include_letters = FALSE)
 \arguments{
 \item{x}{(character) vector in which to replace non-ASCII characters}
 
-\item{include_letters}{(logical) whether to include letters with accents (e.g., u with an umlaut, etc.). Defaults to \code{FALSE}}
+\item{include_letters}{(logical) whether to include letters with accents (e.g., u with an umlaut, etc.). Defaults to \code{FALSE}. If \code{FALSE}, non-ASCII letters are left unchanged and do not trigger the warning}
 }
 \value{
 (character) vector where all non-ASCII characters have been replaced by ASCII equivalents
