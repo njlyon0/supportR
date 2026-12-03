@@ -10,6 +10,23 @@ testthat::test_that("Errors work as desired", {
 # Warning testing
 testthat::test_that("Warnings work as desired", {
   testthat::expect_warning(supportR::replace_non_ascii(x = "aaa", include_letters = "false"))
+
+  # Characters without a replacement should give a warning (with and without letters in the input)
+  ## u2603 is a snowman and u00E9 is an e with an accent
+  testthat::expect_warning(supportR::replace_non_ascii(x = "\u2603 snowman", include_letters = FALSE),
+    regexp = "\\\\u2603")
+  testthat::expect_warning(supportR::replace_non_ascii(x = "\u00E9 \u2603", include_letters = FALSE),
+    regexp = "\\\\u2603")
+  testthat::expect_warning(supportR::replace_non_ascii(x = "\u2603 snowman", include_letters = TRUE),
+    regexp = "\\\\u2603")
+
+  # Letters should *not* give a warning when they are not supposed to be replaced
+  testthat::expect_no_warning(supportR::replace_non_ascii(x = "\u00E9", include_letters = FALSE))
+  testthat::expect_no_warning(supportR::replace_non_ascii(x = c("caf\u00E9", NA), include_letters = FALSE))
+
+  # The warning should only include the character(s) without a replacement
+  testthat::expect_warning(supportR::replace_non_ascii(x = "\u00E9 \u2603", include_letters = FALSE),
+    regexp = "characters: '\u2603'\n")
 })
 
 # Message testing
