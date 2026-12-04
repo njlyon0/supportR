@@ -1,5 +1,12 @@
 # Changelog
 
+## supportR Version 1.6.2.900
+
+### Documentation
+
+- Clarifies contributing guidelines
+- Adds AI use declaration (to README)
+
 ## supportR Version 1.6.2
 
 ### Performance Improvements
@@ -66,7 +73,7 @@ CRAN release: 2026-09-18
   on all Quarto files (`.qmd`) that would be rendered (e.g., to make a
   website)
 
-### Documentation / Testing
+### Documentation
 
 - Updates maintainer email.
 
@@ -102,7 +109,7 @@ CRAN release: 2025-06-03
   for non-ASCII letters when they were part of a larger string (e.g.,
   “\<non-ascii\>xyz”).
 
-### Documentation / Testing
+### Documentation
 
 - Separates vignette into separate, smaller files that tutorialize
   thematic groups of functions with similar use-cases (e.g., quality
@@ -130,7 +137,7 @@ CRAN release: 2024-06-13
   [`pcoa_ord()`](https://njlyon0.github.io/supportR/reference/pcoa_ord.md)
   support modifying axis label text size and axis tickmark text size.
 
-### Documentation / Testing
+### Documentation
 
 - Begins adding unit tests for most functions in the package.
 
@@ -198,7 +205,7 @@ CRAN release: 2023-07-08
   [`diff_check()`](https://njlyon0.github.io/supportR/reference/diff_check.md)
   message.
 
-### Documentation / Testing
+### Documentation
 
 - Refines and clarifies the package vignette.
 - Adds example for
