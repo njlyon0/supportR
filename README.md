@@ -23,4 +23,4 @@ pak::pak("njlyon0/supportR")
 
 ## AI Use Declaration & Contributing Guidelines
 
-As of `v1.6.2`, I use Claude Code (Fable 5.2 for planning, Opus 4.5 for execution) to ensure that unit tests have full coverage and to diagnose particularly pernicious bugs. If you want to contribute to `supportR`, **please review the [contributing guidelines](https://github.com/njlyon0/supportR/blob/main/CONTRIBUTING.md) and be sure to declare your AI use as directed there.**
+As of `v1.6.2`, I use AI to ensure that unit tests have full coverage and to diagnose particularly pernicious bugs. If you want to contribute to this package, **please review the [contributing guidelines](https://github.com/njlyon0/supportR/blob/main/CONTRIBUTING.md) and be sure to declare your AI use as directed there.**
