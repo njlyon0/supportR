@@ -1,6 +1,9 @@
 # supportR Version 1.6.2.900
 
-- Changes TBD
+## Documentation
+
+- Clarifies contributing guidelines
+- Adds AI use declaration (to README)
 
 # supportR Version 1.6.2
 

@@ -10,7 +10,7 @@
 ![GitHub pull requests](https://img.shields.io/github/issues-pr/njlyon0/supportR)
 <!-- badges: end -->
 
-`supportR` is an R package where the only unifying theme of the functions is honestly just that I wrote them. That said, there are some useful functions for **data wrangling**, **quality control** checks, and **visualization** in particular, though functions for _other purposes_ are also included. Check out the package website ([njlyon0.github.io/supportR](https://njlyon0.github.io/supportR/)) for documentation of the functions currently included in the package. I'll add functions to this package as I write more orphan scripts that I hope others might find useful so stay tuned!
+`supportR` is an R package containing a set of useful, but often unrelated, functions for **data wrangling**, **quality control** checks, and **visualization** in particular, though functions for _other purposes_ are also included. For specifics, see: [njlyon0.github.io/supportR](https://njlyon0.github.io/supportR/).
 
 ## Installation
 
@@ -21,6 +21,6 @@ You can install the development version from [GitHub](https://github.com/) with:
 pak::pak("njlyon0/supportR")
 ```
 
-## Looking Ahead
+## AI Use Declaration & Contributing Guidelines
 
-More functions are likely to be developed and housed within this package so stay tuned! Feel free to check out [the contributing guidelines](https://njlyon0.github.io/supportR/CONTRIBUTING.html) if you want to know how to contribute directly to `supportR`.
+As of `v1.6.2`, I use Claude Code (Fable 5.2 for planning, Opus 4.5 for execution) to ensure that unit tests have full coverage and to diagnose particularly pernicious bugs. If you want to contribute to `supportR`, **please review the [contributing guidelines](https://github.com/njlyon0/supportR/blob/main/CONTRIBUTING.md) and be sure to declare your AI use as directed there.**
