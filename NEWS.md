@@ -1,3 +1,7 @@
+# supportR Version 1.6.2.900
+
+- Changes TBD
+
 # supportR Version 1.6.2
 
 ## Performance Improvements
@@ -26,7 +30,7 @@
 
 - `spellcheck_quarto()` runs `spelling::spell_check_files()` on all Quarto files (`.qmd`) that would be rendered (e.g., to make a website)
 
-## Documentation / Testing
+## Documentation
 
 - Updates maintainer email.
 
@@ -46,7 +50,7 @@
 
 - `replace_non_ascii()` no longer returns inappropriate warning if `include_letters = FALSE` for non-ASCII letters when they were part of a larger string (e.g., "\<non-ascii\>xyz").
 
-## Documentation / Testing
+## Documentation
 
 - Separates vignette into separate, smaller files that tutorialize thematic groups of functions with similar use-cases (e.g., quality control, data visualization).
 - Namespaces all function examples.
@@ -60,7 +64,7 @@
 - `ordination()` creates NMS and PCoA ordinations. Supersedes `nms_ord()` and `pcoa_ord()`.
 - `nms_ord()` and `pcoa_ord()` support modifying axis label text size and axis tickmark text size.
 
-## Documentation / Testing
+## Documentation
 
 - Begins adding unit tests for most functions in the package.
 
@@ -94,7 +98,7 @@
 
 - Resolves typo in `diff_check()` message.
 
-## Documentation / Testing
+## Documentation
 
 - Refines and clarifies the package vignette.
 - Adds example for `crop_tri()`.
