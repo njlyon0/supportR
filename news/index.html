@@ -49,6 +49,7 @@
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.6.2" id="supportr-version-162">supportR Version 1.6.2<a class="anchor" aria-label="anchor" href="#supportr-version-162"></a></h2>
+<p>AI assistance: Performance Improvements &amp; Bug Fixes – Claude Code (Fable 5.2 for planning, Opus 5.5 for execution)</p>
 <div class="section level3">
 <h3 id="performance-improvements-1-6-2">Performance Improvements<a class="anchor" aria-label="anchor" href="#performance-improvements-1-6-2"></a></h3>
 <ul><li>
@@ -72,7 +73,7 @@
 <li>
 <code><a href="../reference/num_check.html">num_check()</a></code> rejects factor columns (instead of silently checking the factor level integers)</li>
 <li>
-<code><a href="../reference/array_melt.html">array_melt()</a></code>returns columns in the order “x”, “y”, “z”, “value”, and no longer crops names when the array has only one “z”</li>
+<code><a href="../reference/array_melt.html">array_melt()</a></code> returns columns in the order “x”, “y”, “z”, “value”, and no longer crops names when the array has only one “z”</li>
 <li>
 <code><a href="../reference/date_format_guess.html">date_format_guess()</a></code> no longer returns “NA/year” for dates that don’t match any frequency rule and no longer assigns a year position to dates without a 4-digit year</li>
 <li>
@@ -94,34 +95,37 @@
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-1-6-1">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-6-1"></a></h3>
-<ul><li>Updates maintainer email.</li>
+<ul><li>Updates maintainer email</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.6.0" id="supportr-version-160">supportR Version 1.6.0<a class="anchor" aria-label="anchor" href="#supportr-version-160"></a></h2><p class="text-muted">CRAN release: 2025-12-21</p>
+<div class="section level3">
+<h3 id="bug-fixes-1-6-0">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-6-0"></a></h3>
 <ul><li>
-<code><a href="../reference/count_diff.html">count_diff()</a></code> correctly handles counting of vector elements found in only one of the input vectors (i.e., should be 0 occurrences not <code>NA</code> occurrences).</li>
+<code><a href="../reference/count_diff.html">count_diff()</a></code> correctly handles counting of vector elements found in only one of the input vectors (i.e., should be 0 occurrences not <code>NA</code> occurrences)</li>
 <li>
-<code><a href="../reference/num_check.html">num_check()</a></code> no longer flags a 0-length, ‘empty’ element as a non-number.</li>
+<code><a href="../reference/num_check.html">num_check()</a></code> no longer flags a 0-length, ‘empty’ element as a non-number</li>
 <li>
-<code><a href="../reference/diff_check.html">diff_check()</a></code> coerces dates into characters before evaluating vector differences because <code><a href="https://rdrr.io/r/base/vector.html" class="external-link">is.vector()</a></code> returns <code>FALSE</code> for date vectors which erroneously produces an error in this function.</li>
+<code><a href="../reference/diff_check.html">diff_check()</a></code> coerces dates into characters before evaluating vector differences because <code><a href="https://rdrr.io/r/base/vector.html" class="external-link">is.vector()</a></code> returns <code>FALSE</code> for date vectors which erroneously produces an error in this function</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.5.0" id="supportr-version-150">supportR Version 1.5.0<a class="anchor" aria-label="anchor" href="#supportr-version-150"></a></h2><p class="text-muted">CRAN release: 2025-06-03</p>
 <div class="section level3">
 <h3 id="new-features-1-5-0">New Features<a class="anchor" aria-label="anchor" href="#new-features-1-5-0"></a></h3>
 <ul><li>
-<code><a href="../reference/count_diff.html">count_diff()</a></code> accepts two input vectors and counts the difference for each specified element (or all elements) between the two.</li>
+<code><a href="../reference/count_diff.html">count_diff()</a></code> accepts two input vectors and counts the difference for each specified element (or all elements) between the two</li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-1-5-0">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-5-0"></a></h3>
 <ul><li>
-<code><a href="../reference/replace_non_ascii.html">replace_non_ascii()</a></code> no longer returns inappropriate warning if <code>include_letters = FALSE</code> for non-ASCII letters when they were part of a larger string (e.g., “&lt;non-ascii&gt;xyz”).</li>
+<code><a href="../reference/replace_non_ascii.html">replace_non_ascii()</a></code> no longer returns inappropriate warning if <code>include_letters = FALSE</code> for non-ASCII letters when they were part of a larger string (e.g., “&lt;non-ascii&gt;xyz”)</li>
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-1-5-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-5-0"></a></h3>
-<ul><li>Separates vignette into separate, smaller files that tutorialize thematic groups of functions with similar use-cases (e.g., quality control, data visualization).</li>
-<li>Namespaces all function examples.</li>
+<ul><li>Separates vignette into separate, smaller files that tutorialize thematic groups of functions with similar use-cases (e.g., quality control, data visualization)</li>
+<li>Namespaces all function examples</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -129,43 +133,47 @@
 <div class="section level3">
 <h3 id="new-features-1-4-0">New Features<a class="anchor" aria-label="anchor" href="#new-features-1-4-0"></a></h3>
 <ul><li>
-<code><a href="../reference/replace_non_ascii.html">replace_non_ascii()</a></code> replaces non-ASCII characters with ASCII characters that are as visually similar as possible.</li>
+<code><a href="../reference/replace_non_ascii.html">replace_non_ascii()</a></code> replaces non-ASCII characters with ASCII characters that are as visually similar as possible</li>
 <li>
-<code><a href="../reference/count.html">count()</a></code> counts occurrences of each unique element in the provided vector.</li>
+<code><a href="../reference/count.html">count()</a></code> counts occurrences of each unique element in the provided vector</li>
 <li>
-<code><a href="../reference/ordination.html">ordination()</a></code> creates NMS and PCoA ordinations. Supersedes <code><a href="../reference/nms_ord.html">nms_ord()</a></code> and <code><a href="../reference/pcoa_ord.html">pcoa_ord()</a></code>.</li>
+<code><a href="../reference/ordination.html">ordination()</a></code> creates NMS and PCoA ordinations. Supersedes <code><a href="../reference/nms_ord.html">nms_ord()</a></code> and <code><a href="../reference/pcoa_ord.html">pcoa_ord()</a></code>
+</li>
 <li>
-<code><a href="../reference/nms_ord.html">nms_ord()</a></code> and <code><a href="../reference/pcoa_ord.html">pcoa_ord()</a></code> support modifying axis label text size and axis tickmark text size.</li>
+<code><a href="../reference/nms_ord.html">nms_ord()</a></code> and <code><a href="../reference/pcoa_ord.html">pcoa_ord()</a></code> support modifying axis label text size and axis tickmark text size</li>
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-1-4-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-4-0"></a></h3>
-<ul><li>Begins adding unit tests for most functions in the package.</li>
+<ul><li>Begins adding unit tests for most functions in the package</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.3.0" id="supportr-version-130">supportR Version 1.3.0<a class="anchor" aria-label="anchor" href="#supportr-version-130"></a></h2><p class="text-muted">CRAN release: 2024-04-12</p>
+<div class="section level3">
+<h3 id="new-features-1-3-0">New Features<a class="anchor" aria-label="anchor" href="#new-features-1-3-0"></a></h3>
 <ul><li>
-<code><a href="../reference/force_num.html">force_num()</a></code> coerces a vector to numeric and automatically silences any warnings (e.g., due to coercing values to <code>NA</code>).</li>
+<code><a href="../reference/force_num.html">force_num()</a></code> coerces a vector to numeric and automatically silences any warnings (e.g., due to coercing values to <code>NA</code>)</li>
 <li>
-<code><a href="../reference/safe_rename.html">safe_rename()</a></code> renames columns in a given dataframe by matching ‘bad’ names with ‘good’ names.</li>
+<code><a href="../reference/safe_rename.html">safe_rename()</a></code> renames columns in a given dataframe by matching ‘bad’ names with ‘good’ names</li>
 <li>
-<code><a href="../reference/tabularize_md.html">tabularize_md()</a></code> converts a markdown file into a table that retains the nested structure of any headings in the file.</li>
+<code><a href="../reference/tabularize_md.html">tabularize_md()</a></code> converts a markdown file into a table that retains the nested structure of any headings in the file</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.0" id="supportr-version-120">supportR Version 1.2.0<a class="anchor" aria-label="anchor" href="#supportr-version-120"></a></h2><p class="text-muted">CRAN release: 2023-08-22</p>
 <div class="section level3">
 <h3 id="new-features-1-2-0">New Features<a class="anchor" aria-label="anchor" href="#new-features-1-2-0"></a></h3>
 <ul><li>
-<code><a href="../reference/name_vec.html">name_vec()</a></code> creates a named vector of specified contents and names.</li>
+<code><a href="../reference/name_vec.html">name_vec()</a></code> creates a named vector of specified contents and names</li>
 <li>
-<code><a href="../reference/github_tree.html">github_tree()</a></code> supports excluding no directories from the folder tree (this is the default behavior now).</li>
+<code><a href="../reference/github_tree.html">github_tree()</a></code> supports excluding no directories from the folder tree (this is the default behavior now)</li>
 <li>
-<code><a href="../reference/num_check.html">num_check()</a></code> and <code><a href="../reference/date_check.html">date_check()</a></code> accept multiple column names/numbers to <code>col</code> parameter.</li>
+<code><a href="../reference/num_check.html">num_check()</a></code> and <code><a href="../reference/date_check.html">date_check()</a></code> accept multiple column names/numbers to <code>col</code> parameter</li>
 </ul></div>
 <div class="section level3">
 <h3 id="breaking-changes-1-2-0">Breaking Changes<a class="anchor" aria-label="anchor" href="#breaking-changes-1-2-0"></a></h3>
 <ul><li>
-<code><a href="../reference/multi_num_check.html">multi_num_check()</a></code> and <code><a href="../reference/multi_date_check.html">multi_date_check()</a></code> are now deprecated because they are special case of <code><a href="../reference/num_check.html">num_check()</a></code> and <code><a href="../reference/date_check.html">date_check()</a></code> respectively.</li>
+<code><a href="../reference/multi_num_check.html">multi_num_check()</a></code> and <code><a href="../reference/multi_date_check.html">multi_date_check()</a></code> are now deprecated because they are special case of <code><a href="../reference/num_check.html">num_check()</a></code> and <code><a href="../reference/date_check.html">date_check()</a></code> respectively</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -173,25 +181,26 @@
 <div class="section level3">
 <h3 id="new-features-1-1-0">New Features<a class="anchor" aria-label="anchor" href="#new-features-1-1-0"></a></h3>
 <ul><li>
-<code><a href="../reference/github_ls.html">github_ls()</a></code> lists contents of specified GitHub repository either recursively or only top-level/specified folder.</li>
+<code><a href="../reference/github_ls.html">github_ls()</a></code> lists contents of specified GitHub repository either recursively or only top-level/specified folder</li>
 <li>
-<code><a href="../reference/github_tree.html">github_tree()</a></code> creates a file tree diagram for a specified GitHub repository.</li>
+<code><a href="../reference/github_tree.html">github_tree()</a></code> creates a file tree diagram for a specified GitHub repository</li>
 <li>
-<code><a href="../reference/pcoa_ord.html">pcoa_ord()</a></code> and <code><a href="../reference/nms_ord.html">nms_ord()</a></code> include new parameters for changing point size (<code>pt_size</code>) and opacity (<code>pt_alpha</code>).</li>
+<code><a href="../reference/pcoa_ord.html">pcoa_ord()</a></code> and <code><a href="../reference/nms_ord.html">nms_ord()</a></code> include new parameters for changing point size (<code>pt_size</code>) and opacity (<code>pt_alpha</code>)</li>
 </ul></div>
 <div class="section level3">
 <h3 id="bug-fixes-1-1-0">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-1-0"></a></h3>
-<ul><li>Resolves typo in <code><a href="../reference/diff_check.html">diff_check()</a></code> message.</li>
+<ul><li>Resolves typo in <code><a href="../reference/diff_check.html">diff_check()</a></code> message</li>
 </ul></div>
 <div class="section level3">
 <h3 id="documentation-1-1-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-1-1-0"></a></h3>
-<ul><li>Refines and clarifies the package vignette.</li>
-<li>Adds example for <code><a href="../reference/crop_tri.html">crop_tri()</a></code>.</li>
+<ul><li>Refines and clarifies the package vignette</li>
+<li>Adds example for <code><a href="../reference/crop_tri.html">crop_tri()</a></code>
+</li>
 </ul></div>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.0" id="supportr-version-100">supportR Version 1.0.0<a class="anchor" aria-label="anchor" href="#supportr-version-100"></a></h2><p class="text-muted">CRAN release: 2023-02-09</p>
-<p>First fully-functioning version of the package.</p>
+<p>First fully functioning version of the package.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
