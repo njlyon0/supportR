@@ -7,8 +7,7 @@
 
 # supportR Version 1.6.2
 
-AI assistance: Performance Improvements
-& Bug Fixes -- Claude Code (Fable 5.2 for planning, Opus 5.5 for execution)
+AI assistance: Performance Improvements & Bug Fixes -- Claude Code (Fable 5.2 for planning, Opus 5.5 for execution)
 
 ## Performance Improvements
 
